@@ -273,6 +273,47 @@
         tr[data-fin].fin-hide{display:none!important}
         @media print{tr[data-fin].fin-hide{display:table-row!important}}
         .dc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+        /* ver.64 근무일 바 따라오기 · 장부보기 · 날짜 잠금 · 봉투 · 인센 지급 대기 · 편집모드 */
+        #workBar{position:sticky;top:0;z-index:60;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+        #workBar .header-inputs{flex-wrap:wrap}
+        #bookViewBtn{width:auto;margin:0 0 0 auto;padding:6px 14px;font-size:13px;background:#34495e;color:#fff;border-radius:6px;white-space:nowrap}
+        #bookViewBtn.unlocked{background:#b9770e}
+        #counterShow{display:none;font-size:15px;font-weight:bold;white-space:nowrap}
+        #counterShow .sh-d{color:#d68910} #counterShow .sh-n{color:#2e86c1} #counterShow .sh-sep{opacity:.5;margin:0 4px}
+        input#date.date-locked{cursor:pointer}
+        #dateBanner{margin:0 0 12px;padding:12px 18px;border-radius:10px;background:#7d4a00;border:2px solid #f39c12;color:#fff;font-size:15px;align-items:center;gap:12px}
+        #dateBanner button{width:150px;padding:7px 0;border-radius:6px;color:#fff;border:0;font-weight:bold;margin:0}
+        .bv-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10050;display:flex;align-items:flex-start;justify-content:center;padding-top:120px}
+        .bv-box{width:500px;max-width:calc(100vw - 32px);background:#fff;color:#222;border-radius:12px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+        .bv-box h3{margin:0 0 8px;font-size:17px}
+        .bv-box label{display:block;font-size:13px;color:#666;margin-top:10px}
+        .bv-box input{width:100%;margin-top:4px;box-sizing:border-box}
+        .bv-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+        .bv-btns button{margin:0;padding:9px 0;font-weight:bold}
+        html[data-theme="dark"] .bv-box{background:#1a2230;color:#e6e9ee;border:1px solid #3a4556}
+        html[data-theme="dark"] .bv-box label{color:#9aa5b4}
+        #dcEnvBox .env-pc{flex:1;display:flex;flex-direction:column}
+        .env-mob{display:none}
+        .env-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:3px;align-items:end}
+        .env-eq .c{text-align:center;min-width:0;overflow:hidden}
+        .env-eq .c small{display:block;font-size:11px;color:#888}
+        .env-eq .c b{display:inline-block;white-space:nowrap;font-size:14px}
+        .env-eq .op{font-weight:bold;color:#888;padding-bottom:1px}
+        .env-eq .now b{color:#d68910}
+        .iw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+        .iw-item{display:grid;grid-template-columns:52px minmax(0,1fr) auto 64px;align-items:center;gap:10px;padding:8px 12px;border:1px solid #dfe3e8;border-radius:8px;background:#fafbfc}
+        .iw-item .d{color:#888;font-size:13px} .iw-item .n{font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .iw-item .a{font-weight:bold;text-align:right;white-space:nowrap}
+        .iw-item button,.iw-item .tag{width:64px;margin:0;padding:4px 0;font-size:12px;border-radius:4px;text-align:center}
+        .iw-item .tag{background:#7f8c8d;color:#fff}
+        html[data-theme="dark"] .iw-item{background:#151c27;border-color:#2c3647}
+        .settle-btn{width:64px !important}
+        body.edit-mode, body.edit-mode *{cursor:text !important}
+        body.edit-mode .edit-hover{outline:2px dashed #f39c12 !important;outline-offset:1px}
+        #editBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10040;background:#7d4a00;border:2px solid #f39c12;color:#fff;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+        #editBar button{width:120px;margin:0;padding:6px 0;font-size:13px;font-weight:bold;border-radius:6px;cursor:pointer !important}
+        .eo-list{max-height:50vh;overflow:auto;margin-top:8px}
+        .eo-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 90px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ddd;font-size:13px}
+        .eo-row button{margin:0;padding:4px 0;font-size:12px}
         @media screen and (max-width:768px){ .mcard .b2br{display:none} }
         @media(max-width:768px){.dc-grid{grid-template-columns:1fr}}
         .dc-box{background:#f8f9fa;border:1px solid #e1e4e8;border-radius:8px;padding:12px}
@@ -462,6 +503,12 @@
             .header-inputs .day-of-week { font-size: 13px; white-space: nowrap; }
             .header-inputs select { width: 62px !important; padding: 6px 2px; font-size: 14px; }
             .header-inputs #counterStaff { flex: 1 1 60px; width: auto !important; min-width: 0; padding: 6px 6px; font-size: 14px; }
+            .header-inputs #counterStaff, .header-inputs #shiftType, #bizHint, #bookViewBtn { display: none !important; }
+            #counterShow { display: inline-block; }
+            #dcEnvWrap { grid-column: 1 / -1; }
+            #dcEnvWrap .env-pc { display: none; }
+            #dcEnvWrap .env-mob { display: block; }
+            #dateBanner { display: none !important; }
             .header-inputs > span:last-child { flex: 1 0 100%; }
             /* 2. 도착예정: -,+ 와 연장 버튼 한 줄 */
             .rv-quick { display: none !important; }
@@ -538,6 +585,8 @@
             body.print-main table, body.print-ledger table { min-width: 0 !important; width: 100%; margin-top: 4px; }
             body.print-main th, body.print-main td { padding: 3px 3px; font-size: 9px; }
             body.print-main .dc-grid, body.print-ledger .dc-grid { grid-template-columns: repeat(4, 1fr) !important; }
+            body.print-main #dcGridMain { grid-template-columns: repeat(5, 1fr) !important; }
+            #workBar { position: static !important; box-shadow: none !important; }
             body.print-main .btn-toggle, body.print-main .rs, body.print-main .rm,
             body.print-ledger .rs, body.print-ledger .rm { display: none !important; }
             body.print-main button, body.print-ledger button { background: none !important; color: #000 !important; border: none !important; padding: 0 !important; font-size: 9px; }
@@ -568,7 +617,7 @@
             body.print-main .lr span { word-break: keep-all; line-height: 1.25; }
             body.print-main .lr span .lp { display: block; }
             body.print-main .lr b { white-space: nowrap; }
-            body.print-main .dc-inputs { grid-template-columns: repeat(5, 1fr) !important; gap: 6px; margin-top: 8px; }
+            body.print-main .dc-inputs { grid-template-columns: repeat(7, 1fr) !important; gap: 6px; margin-top: 8px; }
             body.print-main .dc-inputs label { font-size: 12px !important; color: #333; gap: 2px; white-space: nowrap; border: 1px solid #ccc; border-radius: 6px; padding: 4px 7px; }
             body.print-main .dc-inputs input { font-size: 14px !important; font-weight: bold; color: #000; text-align: right; }
             body.print-main .p2col th, body.print-main .p2col td { font-size: 13px; padding: 4px 4px; line-height: 1.3; word-break: keep-all; }
@@ -835,10 +884,11 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 <body>
     <div class="container">
         <div class="header">
-            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.63</small></h1>
+            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.69</small></h1>
             <script>document.getElementById('storeName').textContent = STORE.name; if (STORE.id === 'pp') document.getElementById('storeEmoji').textContent = '💆‍♂️';</script>
             <div class="header-btns">
-                <button class="btn-refresh m-sec" onclick="location.reload()" style="width: auto;"><span class="hb-ic">🔄 </span>새로고침</button>
+                <button class="pc-only" onclick="openEditMode()" style="width: auto; background:#7f8c8d;"><span class="hb-ic">✏️ </span>편집모드</button>
+                <button class="btn-refresh m-sec mob-only" onclick="location.reload()" style="width: auto;"><span class="hb-ic">🔄 </span>새로고침</button>
                 <button class="pc-only" onclick="printMain()" style="width: auto; background:#34495e;"><span class="hb-ic">🖨 </span>장부 출력</button>
                 <button class="mob-only" onclick="openDaily()" style="width: auto; background:#34495e;"><span class="hb-ic">📋 </span>일일장부</button>
                 <button class="hb-staff" onclick="openStaff()" style="width: auto; background:#8e44ad;"><span class="hb-ic">👩‍⚕️ </span>관리사</button>
@@ -854,12 +904,13 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         <div id="settleAlert"></div>
 
         <!-- 근무 정보 (매출/인센/지출/마감 공통 기준일) -->
-        <div class="card card-form" style="padding: 15px 20px;">
+        <div id="dateBanner" class="no-print" style="display:none"></div>
+        <div class="card card-form" id="workBar" style="padding: 15px 20px;">
             <div class="header-inputs">
                 <button type="button" class="btn-toggle" id="foldAllBtn" style="margin:0" onclick="foldAll()">▲ 모두 접기</button>
                 <div class="date-wrapper">
                     <label for="date" style="font-size:13px; font-weight:bold;">📅 근무일:</label>
-                    <input type="date" id="date" onchange="onWorkDateChange()" style="width: auto;">
+                    <input type="date" id="date" onchange="onWorkDateChange()" onmousedown="dateLockGuard(event)" onkeydown="dateLockGuard(event)" style="width: auto;">
                     <span id="dayOfWeek" class="day-of-week">()</span>
                 </div>
                 <select id="shiftType" style="width: auto;">
@@ -867,7 +918,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                     <option value="야간">야간</option>
                 </select>
                 <input type="text" id="counterStaff" placeholder="카운터 담당자" style="width: 150px;">
-                <span style="font-size:12px;color:#888">아래 모든 입력과 조회는 이 근무일 기준입니다.</span>
+                <span id="counterShow"></span>
+                <span id="bizHint" style="font-size:12px;color:#888">아래 모든 입력과 조회는 이 근무일 기준입니다.</span>
+                <button type="button" id="bookViewBtn" class="no-print" onclick="openBookView()">🔒 장부보기</button>
             </div>
         </div>
 
@@ -1010,6 +1063,11 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         </div>
 
         <!-- 관리사 인센표 -->
+        <div class="card card-list no-print" id="incenWaitCard" style="display:none">
+            <div class="section-header"><div class="section-title-group"><button class="btn-toggle" onclick="toggleSection('incenWaitBody', this)">접기 ▲</button><h3 style="color:#e67e22">💵 인센 지급 대기</h3></div><div class="incen-header-right" id="incenWaitBadge"></div></div>
+            <div id="incenWaitBody"><div style="font-size:12px;color:#888;margin:0 0 8px">지난 영업일에 <b>정산</b>된 인센입니다. 관리사에게 지급한 뒤 [미지급]을 누르세요. 지급할 때까지 계속 표시됩니다.</div><div class="iw-grid" id="incenWaitGrid"></div></div>
+        </div>
+
         <div class="card card-list print-sec" id="printIncen">
             <div class="section-header">
                 <div class="section-title-group">
@@ -1061,7 +1119,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 <input type="hidden" id="expenseEditId">
                 <div class="card-header-form"><button type="button" class="btn-toggle mob-tg" data-t="" onclick="mobTg('expenseForm', this)">접기 ▲</button><h3 id="expenseFormTitle">🧾 지출항목</h3></div>
                 <div class="grid-form grid-row-4">
-                    <select id="expensePayType" required><option value="">지출방법</option><option value="현금">현금지출</option><option value="계좌">계좌지출</option><option value="개인">개인지출</option></select>
+                    <select id="expensePayType" required><option value="">지출방법</option><option value="현금">현금지출</option><option value="계좌">계좌지출</option><option value="개인">개인지출</option><option value="봉투">봉투지출</option></select>
                     <select id="expenseCategory" required>
                         <option value="">항목 선택</option>
                     </select>
@@ -1097,16 +1155,19 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         <!-- 일일 마감 -->
         <div class="card card-list card-alt print-sec" id="printClose">
             <div class="section-header"><div class="section-title-group"><h3>🧾 일일 마감</h3><span id="dcDateLabel" style="font-size:13px;color:#666"></span></div><div class="dc-head-btns no-print"><button class="btn-kakao" onclick="openHourModal(true)">⏰ 지금 시각 매출 카톡</button><button class="btn-kakao pc-only" onclick="openCloseKakao()">📋 마감 카톡</button></div></div>
-            <div class="dc-grid">
+            <div class="dc-grid" id="dcGridMain">
                 <div class="dc-box"><h4>일일매출</h4><div id="dcSales"></div></div>
                 <div class="dc-box"><h4>일일지출</h4><div id="dcExpense"></div></div>
                 <div class="dc-box"><h4>현금결산</h4><div id="dcCash"></div></div>
                 <div class="dc-box"><h4>계좌결산</h4><div id="dcAcctBox"></div></div>
+                <div class="dc-box" id="dcEnvWrap"><h4>봉투금액</h4><div id="dcEnvBox"></div></div>
             </div>
             <div class="dc-inputs">
                 <label>당일시재<input id="dcStartCash" oninput="formatCurrencyInput(this);updateDcDiff()"></label>
                 <label>당일계좌<input id="dcStartAcct" oninput="formatCurrencyInput(this)" placeholder="전일 계좌잔고"></label>
+                <label>당일봉투<input id="dcStartEnv" oninput="formatCurrencyInput(this)" placeholder="전일 봉투잔고"></label>
                 <label>계좌수금<input id="dcAcct" oninput="formatCurrencyInput(this)"></label>
+                <label>봉투수금<input id="dcEnvCol" oninput="formatCurrencyInput(this)" placeholder="봉투에서 수금한 금액"></label>
                 <label>시재→봉투<input id="dcEnv" oninput="formatCurrencyInput(this)" placeholder="시재가 많아 봉투로 뺀 금액"></label>
                 <label>봉투→시재<input id="dcEnvOut" oninput="formatCurrencyInput(this)" placeholder="시재 부족분을 봉투에서 채운 금액"></label>
             </div>
@@ -1114,7 +1175,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             <div id="dcReasonWrap" style="display:none;margin-top:8px"><label style="font-size:12px;font-weight:bold;color:#c0392b;display:flex;flex-direction:column;gap:4px">시재 과부족 사유 (필수)<input id="dcReason" placeholder="예: 거스름돈 착오, 미기록 지출 등"></label></div>
             <div class="no-print dc-actions" style="display:flex;gap:8px;margin-top:10px">
                 <button style="background:#000" onclick="saveDailyClose()">마감 정보 저장</button>
-                <button class="btn-refresh" style="width:auto;white-space:nowrap" onclick="loadPrevBalance()">전일 잔고 → 당일시재·계좌</button>
+                <button class="btn-refresh" style="width:auto;white-space:nowrap" onclick="loadPrevBalance()">전일 잔고 → 당일시재·계좌·봉투</button>
             </div>
             <div class="no-print" style="font-size:12px;color:#888;margin-top:6px">매출·지출·인센 입력 내용이 자동 합산됩니다. 현금지출에는 인센과 알바비가 포함됩니다. 계좌입금은 위 '계좌입금' 칸에서 등록합니다. 카드·어플 입금은 월 장부 > 입금·정산 탭에서 등록합니다.</div>
         </div>
@@ -1209,9 +1270,14 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 
             <!-- 영업일 기준 시각 -->
             <div class="admin-section">
-                <h3>🕔 영업일 기준 시각</h3>
-                <div style="font-size:13px;color:#555;margin-bottom:8px">자정이 지나도 이 시각 전까지는 전날 영업일로 처리됩니다. (예: 오후 2시~새벽 5시 영업 → 새벽 5시) 새로 열 때의 기본 근무일과 정산·인센 알림의 '오늘' 기준에 쓰입니다.</div>
-                <select id="businessCutoff" onchange="setBusinessCutoff(this.value)" style="width:auto"></select>
+                <h3>🕔 영업시간 · 영업일 기준</h3>
+                <div style="font-size:13px;color:#555;margin-bottom:8px">영업 시작부터 종료(다음 날 새벽 포함)까지가 한 영업일입니다. PC에서 카운터는 영업일 <b>앞뒤 여유 시간</b>까지만 그 날짜에 입력할 수 있고, 다른 날짜는 [🔒 장부보기]에 관리자 비밀번호를 넣어야 볼 수 있습니다.</div>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+                    <label style="font-size:13px">영업 시작<select id="bizStartSel" onchange="setBizStart(this.value)"></select></label>
+                    <label style="font-size:13px">영업 종료<select id="businessCutoff" onchange="setBusinessCutoff(this.value)"></select></label>
+                    <label style="font-size:13px">앞뒤 여유<select id="bizMarginSel" onchange="setBizMargin(this.value)"></select></label>
+                </div>
+                <div id="bizPreview" style="margin-top:10px;font-size:13px;line-height:1.7"></div>
             </div>
 
             <!-- 인센 설정 -->
@@ -1251,7 +1317,11 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 
             <!-- 코스 목록 관리 섹션 -->
             <div class="admin-section">
-                <h3>💆‍♀ 코스 목록 관리</h3>
+                <h3 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">💆‍♀ 코스 목록 관리
+                    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:normal">
+                        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0"><input type="checkbox" id="dayDiscChk" onchange="setDayDisc(this.checked)" style="width:18px;height:18px;margin:0">주간할인 적용</label>
+                        <small style="color:#888">영업 시작 ~</small><select id="dayDiscEndSel" onchange="setDayDiscEnd(this.value)" style="width:auto;padding:4px 6px;margin:0"></select>
+                    </span></h3>
                 <div class="manage-row">
                     <input type="text" id="newCourseInput" placeholder="추가할 코스 입력 (예: A60)">
                     <button type="button" onclick="addNewCourse()" style="width: auto; padding: 10px 20px;">추가</button>
@@ -1404,6 +1474,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         let courses = ['A60', 'A90', 'T60', 'T90', 'TA90'];
         let courseIncen = { A60: 6000, A90: 8000, T60: 5000, T90: 7000, TA90: 9000 };
         let coursePrice = {};   // { 코스: { app: 어플, cash: 현금·계좌, card: 카드 }, ... }
+        let coursePriceDay = {}, dayDiscOn = false, dayDiscEnd = 20;   // ver.67 주간할인 금액 · 적용 여부 · 끝 시각(영업 시작 ~ 이 시각)
         let payTypes = {};      // { 결제수단: '현금'|'계좌'|'카드' } — 카드 여부 판단용
         let bookTypes = {};     // { 예약방법: '어플'|'일반' } — 금액 기준
         let rooms = ['1', '2', '3', '4', '5', '6', '7'];
@@ -1417,13 +1488,19 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         let therapistAlba = {};    // { 관리사: true } — 일일알바
         let depositAccounts = ['매장 계좌'], depositCategories = ['현금 입금', '이체 입금', '기타'];   // 계좌입금 입금계좌 / 항목
         let acctDeposits = [];     // 계좌입금 내역 (월별 저장)
-        let businessCutoff = 5;   // 이 시각 전에 접속하면 전날 영업일로 처리
+        let businessCutoff = 5;   // 영업 종료 시각 (이 시각 전에 접속하면 전날 영업일로 처리)
+        let bizStart = 13, bizMargin = 2;   // ver.64 영업 시작 시각 · 앞뒤 여유(시간)
+        let envStartDate = '', envStartAmt = 0;   // ver.64 봉투 시작일 · 시작 금액 (모든 달 공통)
+        let incenSettleFrom = '';   // ver.64 인센 정산 방식을 시작한 영업일 (이전 날짜는 예전 방식)
+        let textOv = {};            // ver.64 편집모드로 바꾼 글자 {원래 글자: 바꾼 글자}
+        const IS_PHONE = (navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+        let dateUnlocked = false; try { dateUnlocked = sessionStorage.getItem(STORE.ls + 'dateUnlock') === '1'; } catch (e) {}
         let hourlyAlert = { on: true, from: 14, to: 5 };
         let missReasons = ['관부', '주차공간부족', '단속', '단순문의'], nightFrom = 20;
         let coursePeople = {}, courseParts = {}, therapistNation = {};
         let kakaoNomWord = '지명', sleepFee = 10000, tipDeduct = 10000;   // tipDeduct: 대지급 제외금액   // 수면비 (팜팜)   // 관리사 카톡 문구에서 지명 표시 글자   // 코스별 관리사 수 / 세부 코스 [{name, share, incen}] / 관리사별 기본 국적   // 못받은손님 사유 / 야간 시작 시각
         let kakaoCats = ['로드', '마통', '하타', '쇼픽', '당근', '기타'], bookCat = {};   // 마감 카톡 예약경로 집계 항목 / 예약방법→항목   // 매시 정각 매출 알림 (영업 시간: 오후 2시 ~ 새벽 5시)
-        let settlements = [], settleMap = {}, settleSettings = { delayCard: 7, delayBaro: 45, delayHigh: 45 };
+        let settlements = [], settleMap = {}, settleSettings = { delayCard: 7, delayBaro: 45, delayHeal: 45, delayHigh: 45 };
         
         const ADMIN_PW = "9584";
         const days = ['일', '월', '화', '수', '목', '금', '토'];
@@ -1471,15 +1548,17 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         }
         function settingsPayload(orphans) {
             return JSON.parse(JSON.stringify({
-                storageVersion: STORE_VER, payMethods, courses, courseIncen, coursePrice, payTypes, bookTypes, rooms, expenseCategories, shiftTypeActive,
-                incenSettings, businessCutoff, hourlyAlert, kakaoNomWord, sleepFee, tipDeduct, coursePeople, courseParts, therapistNation, missReasons, nightFrom, kakaoCats, bookCat, therapistOrder, therapists, therapistAlba, bookList: BOOK_LIST, depositAccounts, depositCategories, settleSettings, blacklist, mobFold, settleOrphan: orphans || partition().orphans
+                storageVersion: STORE_VER, payMethods, courses, courseIncen, coursePrice, coursePriceDay, dayDiscOn, dayDiscEnd, payTypes, bookTypes, rooms, expenseCategories, shiftTypeActive,
+                incenSettings, businessCutoff, bizStart, bizMargin, envStartDate, envStartAmt, incenSettleFrom, textOv, hourlyAlert, kakaoNomWord, sleepFee, tipDeduct, coursePeople, courseParts, therapistNation, missReasons, nightFrom, kakaoCats, bookCat, bookPay, therapistOrder, therapists, therapistAlba, bookList: BOOK_LIST, depositAccounts, depositCategories, settleSettings, blacklist, mobFold, settleOrphan: orphans || partition().orphans
             }));
         }
         function applySettings(data) {
+            setTimeout(() => { try { refreshPayCats(); renderData(); } catch (e) {} }, 0);
             payMethods = data.payMethods || payMethods;
             courses = data.courses || courses;
             courseIncen = data.courseIncen || courseIncen;
             coursePrice = data.coursePrice || {};
+            coursePriceDay = data.coursePriceDay || {}; dayDiscOn = !!data.dayDiscOn; dayDiscEnd = (data.dayDiscEnd !== undefined && data.dayDiscEnd !== null) ? Number(data.dayDiscEnd) : 20;
             Object.keys(coursePrice).forEach(k => { const p = coursePrice[k]; if (p && p.normal !== undefined) { if (p.cash === undefined) p.cash = p.normal; if (p.app === undefined) p.app = p.normal; delete p.normal; } });
             payTypes = data.payTypes || {};
             bookTypes = data.bookTypes || {};
@@ -1502,10 +1581,17 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (Array.isArray(data.missReasons)) missReasons = data.missReasons;
             if (data.nightFrom !== undefined) nightFrom = Number(data.nightFrom);
             if (Array.isArray(data.kakaoCats)) kakaoCats = data.kakaoCats;
+            bookPay = data.bookPay || {};
             bookCat = (data.bookCat && typeof data.bookCat === 'object') ? data.bookCat : {};
             hourlyAlert = Object.assign({ on: true, from: 14, to: 5 }, data.hourlyAlert || {});
             businessCutoff = (data.businessCutoff !== undefined && data.businessCutoff !== null) ? Number(data.businessCutoff) : 5;
-            settleSettings = Object.assign({ delayCard: 7, delayBaro: 45, delayHigh: 45 }, data.settleSettings || {});
+            bizStart = (data.bizStart !== undefined && data.bizStart !== null) ? Number(data.bizStart) : 13;
+            bizMargin = (data.bizMargin !== undefined && data.bizMargin !== null) ? Number(data.bizMargin) : 2;
+            envStartDate = data.envStartDate || ''; envStartAmt = Number(data.envStartAmt) || 0;
+            incenSettleFrom = data.incenSettleFrom || '';
+            textOv = (data.textOv && typeof data.textOv === 'object') ? data.textOv : {};
+            setTimeout(() => { try { applyTextOv(document.body); } catch (e) {} }, 0);
+            settleSettings = Object.assign({ delayCard: 7, delayBaro: 45, delayHeal: 45, delayHigh: 45 }, data.settleSettings || {});
             Object.keys(data.settleOrphan || {}).forEach(id => { if (!(id in settleMap)) settleMap[id] = data.settleOrphan[id]; });
             blacklist = Array.isArray(data.blacklist) ? data.blacklist : blacklist;
             mobFold = data.mobFold === 'unfold' ? 'unfold' : (data.mobFold === 'fold' ? 'fold' : mobFold);
@@ -1624,7 +1710,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (c2) out.push({ m: `인센표 수정 ${c2}칸 (${key})` });
             if (c3) out.push({ m: `월 설정 수정 (${key})` });
         }
-        const SETTING_NAMES = { blacklist: '블랙리스트', mobFold: '앱 시작 화면', payMethods: '결제수단', courses: '코스', courseIncen: '코스별 기본 인센', coursePrice: '코스별 금액', payTypes: '결제수단 종류', bookTypes: '예약방법 종류', rooms: '방번호', expenseCategories: '지출 구분', shiftTypeActive: '주/야 설정', incenSettings: '인센 설정', businessCutoff: '영업일 기준 시각', hourlyAlert: '매시 매출 알림', kakaoNomWord: '카톡 지명 표시', sleepFee: '수면비', tipDeduct: '대지급 제외금액', coursePeople: '코스 관리사 수', courseParts: '세부 코스', therapistNation: '관리사 국적', missReasons: '못받은손님 사유', nightFrom: '야간 시작 시각', kakaoCats: '마감 카톡 집계 항목', bookCat: '예약방법 집계 분류', therapistOrder: '인센표 관리사 순서', therapists: '관리사 명단', therapistAlba: '알바 구분', bookList: '예약방법 목록', depositAccounts: '입금계좌', depositCategories: '계좌입금 항목', settleSettings: '정산 지연 기준' };
+        const SETTING_NAMES = { blacklist: '블랙리스트', mobFold: '앱 시작 화면', payMethods: '결제수단', courses: '코스', courseIncen: '코스별 기본 인센', coursePrice: '코스별 금액', coursePriceDay: '주간할인 금액', dayDiscOn: '주간할인 적용', dayDiscEnd: '주간할인 끝 시각', payTypes: '결제수단 종류', bookTypes: '예약방법 종류', rooms: '방번호', expenseCategories: '지출 구분', shiftTypeActive: '주/야 설정', incenSettings: '인센 설정', businessCutoff: '영업 종료 시각', bizStart: '영업 시작 시각', bizMargin: '영업 앞뒤 여유', envStartDate: '봉투 시작일', envStartAmt: '봉투 시작 금액', incenSettleFrom: '인센 정산 시작일', textOv: '편집모드 글자', hourlyAlert: '매시 매출 알림', kakaoNomWord: '카톡 지명 표시', sleepFee: '수면비', tipDeduct: '대지급 제외금액', coursePeople: '코스 관리사 수', courseParts: '세부 코스', therapistNation: '관리사 국적', missReasons: '못받은손님 사유', nightFrom: '야간 시작 시각', kakaoCats: '마감 카톡 집계 항목', bookCat: '예약방법 집계 분류', bookPay: '예약경로 연결 결제수단', therapistOrder: '인센표 관리사 순서', therapists: '관리사 명단', therapistAlba: '알바 구분', bookList: '예약방법 목록', depositAccounts: '입금계좌', depositCategories: '계좌입금 항목', settleSettings: '정산 지연 기준' };
         async function pushAudit(list) {
             if (!list.length) return;
             auditLog = auditLog.concat(list);
@@ -1671,19 +1757,30 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             }
         }
         function syncToFirebase(opts) {
+            try { refreshPayCats(); } catch (e) {}
             const p = savingQueue.then(() => doSync(opts));
             savingQueue = p.catch(() => {});
             return p;
         }
 
-        window.getBusinessDate = function() {
-            const now = new Date();
-            if (now.getHours() < businessCutoff) now.setDate(now.getDate() - 1);
-            return localYmd(now);
-        };
+        // ver.64 영업일: 영업 시작 − 여유 ~ 영업 종료 + 여유 안이면 그 영업일, 어느 영업일에도 속하지 않으면 곧 시작할 영업일
+        function bizWin(ymd) {
+            const p = ymd.split('-').map(Number), s = new Date(p[0], p[1] - 1, p[2], bizStart, 0, 0), e = new Date(p[0], p[1] - 1, p[2], businessCutoff, 0, 0);
+            if (businessCutoff <= bizStart) e.setDate(e.getDate() + 1);
+            const m = (Number(bizMargin) || 0) * 3600000;
+            return [s.getTime() - m, e.getTime() + m, s, e];
+        }
+        function counterDate(now) {
+            now = now || new Date();
+            const t = localYmd(now), yd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1), y = localYmd(yd);
+            const w = bizWin(y); if (now.getTime() >= w[0] && now.getTime() < w[1]) return y;
+            return t;
+        }
+        window.getBusinessDate = function() { return counterDate(); };
         function localYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
         function getLastWorkDate() {
+            if (dateLocked()) return counterDate();
             try {
                 const v = localStorage.getItem(STORE.ls + 'lastWorkDate');
                 if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
@@ -1691,11 +1788,13 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             return getBusinessDate();
         }
         window.onWorkDateChange = function() {
+            if (dateLocked() && document.getElementById('date').value !== counterDate()) { document.getElementById('date').value = counterDate(); openBookView(); }
             const v = document.getElementById('date').value;
             if (!v) { document.getElementById('date').value = getLastWorkDate(); }
             else { try { localStorage.setItem(STORE.ls + 'lastWorkDate', v); } catch (e) {} }
             updateDayOfWeek();
             renderData();
+            applyDateLock();
         };
         function requireCounter() {
             const el = document.getElementById('counterStaff');
@@ -1800,6 +1899,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             });
         });
         document.getElementById('date').value = getLastWorkDate();
+        setTimeout(() => { try { applyDateLock(); } catch (e) { console.error(e); } }, 0);
         updateDayOfWeek();
 
         function updateShiftUIState() {
@@ -1969,26 +2069,49 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const c = payCat(m); return c === '카드' ? '카드' : c === '계좌' ? '계좌' : '현금';
         }
         // 예약방법 종류: 마통·하이타이·마맵은 어플, 그 외는 일반 (관리자에서 변경)
-        const BOOK_APP_DEFAULT = ['마통', '하이타이', '마맵'];
+        const BOOK_APP_DEFAULT = ['마통', '하이타이', '마맵', '힐리'];
+        let bookPay = {};   // ver.69 예약경로 → 어플 결제수단 연결 { 경로: 결제수단 } ('' = 연결 안 함)
+        const BOOK_PAY_DEFAULT = [['하이타이', '하이패스'], ['마통', '바로결제'], ['힐리', '힐리바로']];
+        function bookPayOf(route) {
+            if (!route) return '';
+            if (bookPay[route] !== undefined) return payMethods.includes(bookPay[route]) ? bookPay[route] : '';
+            const d = BOOK_PAY_DEFAULT.find(([r]) => route === r) || BOOK_PAY_DEFAULT.find(([r]) => route.includes(r));
+            return d ? (payMethods.find(p => payCat(p) === d[1]) || '') : '';
+        }
+        window.setBookPay = function(name, v) { bookPay[name] = v; syncToFirebase(); };
         function bookTypeOf(b) { if (!b) return '일반'; return bookTypes[b] || (BOOK_APP_DEFAULT.includes(b) ? '어플' : '일반'); }
         // 금액 (ver.62): 결제가 카드면 카드 금액(어플 예약이어도) → 어플 예약이면 어플 금액 → 그 외는 현금(계좌) 금액
-        function priceFor(course, booking, method) {
-            const p = coursePrice[course]; if (!p) return 0;
+        function priceFor(course, booking, method, dayMin) { return priceInfo(course, booking, method, dayMin).v; }
+        // ver.67 주간할인: 설정에서 켜고, 관리 시작(워크인은 방문) 시각이 영업 시작 ~ 끝 시각이면 그 결제의 주간할인 금액 (비어 있으면 일반 금액)
+        function inDayWin(min) { return dayDiscOn && min !== null && min !== undefined && min >= (Number(bizStart) || 0) * 60 && min < (Number(dayDiscEnd) || 0) * 60; }
+        function priceInfo(course, booking, method, dayMin) {
+            const p = coursePrice[course]; if (!p) return { v: 0, disc: false };
             const cash = Number(p.cash) || 0, app = Number(p.app) || 0, card = Number(p.card) || 0;
-            const v = payTypeOf(method) === '카드' ? (card || cash) : bookTypeOf(booking) === '어플' ? (app || cash) : cash;
-            return v || cash || app || card;   // 해당 금액칸이 비어 있으면 입력된 다른 금액으로 대신 채움
+            const key = payTypeOf(method) === '카드' ? 'card' : bookTypeOf(booking) === '어플' ? 'app' : 'cash';
+            const v = key === 'card' ? (card || cash) : key === 'app' ? (app || cash) : cash;
+            const base = v || cash || app || card;   // 해당 금액칸이 비어 있으면 입력된 다른 금액으로 대신 채움
+            const d = Number((coursePriceDay[course] || {})[key]) || 0;
+            return inDayWin(dayMin) && d > 0 ? { v: d, disc: true } : { v: base, disc: false };
+        }
+        const hmToMin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(String(t || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+        function formDayMin() {   // 예약 손님은 관리 시작 시각, 워크인은 방문(등록) 시각
+            const eid = document.getElementById('salesEditId').value, prev = eid ? salesData.find(x => x.id === Number(eid)) : null;
+            const fromRes = prev ? !!prev.resId : !!activeRes;
+            if (fromRes) return hmToMin(document.getElementById('startTime').value);
+            const t = prev ? new Date(Number(prev.id)) : new Date(); return t.getHours() * 60 + t.getMinutes();
         }
         let priceAuto = true;   // 금액을 사용자가 직접 고치면 false → 자동 덮어쓰기 중단
         function autoPrice() {
             const pe = document.getElementById('price');
             if (!priceAuto && pe.value.trim()) return;
-            const v = priceFor(document.getElementById('course').value, document.getElementById('bookingMethod').value, document.getElementById('payMethod').value);
+            const v = priceFor(document.getElementById('course').value, document.getElementById('bookingMethod').value, document.getElementById('payMethod').value, formDayMin());
             if (v) { pe.value = v.toLocaleString(); priceAuto = true; }
             const c = document.getElementById('course').value, h = document.getElementById('priceHint');
             if (h) { const miss = !!c && !v; h.style.display = miss ? '' : 'none'; if (miss) h.textContent = `⚠ ${STORE.name} 설정에 '${c}' 코스 금액이 없습니다 (설정 > 코스 목록 관리에서 입력)`; }
         }
         document.getElementById('price').addEventListener('input', function() { priceAuto = !this.value.trim(); });
         document.getElementById('payMethod').addEventListener('change', autoPrice);
+        document.getElementById('startTime').addEventListener('change', autoPrice);
         document.getElementById('bookingSel').addEventListener('change', autoPrice);
         document.getElementById('bookingMethod').addEventListener('input', autoPrice);
         // 세부 코스 입력 상자 (관리사별 관리사·방번호·시작·종료·지명·인센)
@@ -2063,8 +2186,8 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const c = courses[idx]; coursePrice[c] = Object.assign({ app: 0, cash: 0, card: 0 }, coursePrice[c]); coursePrice[c][key] = parseCurrencyValue(String(val));
             syncToFirebase();
         };
-        window.setPayType = function(idx, v) { payTypes[payMethods[idx]] = v; syncToFirebase(); };
-        window.setBookType = function(name, v) { bookTypes[name] = v; syncToFirebase(); };
+        window.setPayType = function(idx, v) { payTypes[payMethods[idx]] = v; refreshPayCats(); syncToFirebase(); renderAdminManageLists(); try { renderData(); } catch (e) {} };
+        window.setBookType = function(name, v) { bookTypes[name] = v; syncToFirebase(); renderAdminManageLists(); };
         window.setCoursePeople = function(idx, v) {
             const c = courses[idx], n = Math.max(1, Math.min(9, Number(v) || 1));
             if (n === 1) delete coursePeople[c]; else { coursePeople[c] = n; courseParts[c] = partsOf(c); }
@@ -2178,7 +2301,11 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (db) db.value = incenSettings.dailyBase.toLocaleString();
             const np = document.getElementById('incenNomPay'); if (np) np.value = (Number(incenSettings.nominationPay) || 0).toLocaleString();
             const bc = document.getElementById('businessCutoff');
-            if (bc) { if (!bc.options.length) bc.innerHTML = Array.from({ length: 10 }, (_, v) => `<option value="${v}">${v === 0 ? '자정 (날짜가 바뀌면 바로 다음 날)' : '새벽 ' + v + '시'}</option>`).join(''); bc.value = String(businessCutoff); }
+            if (bc) { if (!bc.options.length) bc.innerHTML = Array.from({ length: 12 }, (_, v) => `<option value="${v}">${v === 0 ? '자정 (0시)' : '오전 ' + v + '시'}</option>`).join(''); bc.value = String(businessCutoff); }
+            { const bs = document.getElementById('bizStartSel'), bm = document.getElementById('bizMarginSel');
+              if (bs) { if (!bs.options.length) bs.innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${hourLabel(h)}</option>`).join(''); bs.value = String(bizStart); }
+              if (bm) { if (!bm.options.length) bm.innerHTML = [0, 1, 2, 3].map(m => `<option value="${m}">${m ? m + '시간' : '없음'}</option>`).join(''); bm.value = String(bizMargin); }
+              renderBizPreview(); }
             { const hf = document.getElementById('haFrom'), ht = document.getElementById('haTo'), ho = document.getElementById('haOn');
               const opts = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${h < 12 ? (h === 0 ? '자정 (0시)' : '오전 ' + h + '시') : '오후 ' + ((h % 12) || 12) + '시'}</option>`).join('');
               if (hf && !hf.options.length) { hf.innerHTML = opts; ht.innerHTML = opts; }
@@ -2189,7 +2316,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (payListContainer) {
                 let html = '';
                 payMethods.forEach((method, idx) => {
-                    html += `<div class="manage-item"><span>${method} <select onchange="setPayType(${idx}, this.value)" style="width:auto;padding:3px 6px;font-size:12px;margin-left:8px">${['현금', '계좌', '카드'].map(t => `<option ${payTypeOf(method) === t ? 'selected' : ''}>${t}</option>`).join('')}</select></span><div class="action-btns-group"><button class="btn-warning" onclick="editPayMethod(${idx})" style="width: auto; padding: 4px 8px; font-size: 12px;">수정</button><button class="btn-danger" onclick="deletePayMethod(${idx})" style="width: auto; padding: 4px 8px; font-size: 12px;">삭제</button></div></div>`;
+                    html += `<div class="manage-item"><span>${method} <select onchange="setPayType(${idx}, this.value)" style="width:auto;padding:3px 6px;font-size:12px;margin-left:8px">${['현금', '계좌', '카드', '어플'].map(t => `<option ${(SETTLE_M.includes(payCat(method)) && payCat(method) !== '카드' ? '어플' : payTypeOf(method)) === t ? 'selected' : ''}>${t}</option>`).join('')}</select></span><div class="action-btns-group"><button class="btn-warning" onclick="editPayMethod(${idx})" style="width: auto; padding: 4px 8px; font-size: 12px;">수정</button><button class="btn-danger" onclick="deletePayMethod(${idx})" style="width: auto; padding: 4px 8px; font-size: 12px;">삭제</button></div></div>`;
                 });
                 payListContainer.innerHTML = html;
             }
@@ -2201,7 +2328,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 const bs = 'width:auto;padding:4px 8px;font-size:12px';
                 const typeSel = key => `<select onchange="setBookType('${esc(key).replace(/'/g, "\\'")}', this.value)" style="width:auto;padding:3px 8px;font-size:13px">${['어플', '일반'].map(t => `<option ${bookTypeOf(key) === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
                 const catSel = key => `<select title="마감 카톡 집계 항목" onchange="setBookCat('${esc(key).replace(/'/g, "\\'")}', this.value)" style="width:auto;padding:3px 8px;font-size:13px">${kakaoCats.map(c => `<option ${bookCatOf(key) === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>`;
-                btl.innerHTML = BOOK_LIST.map((n, i) => `<div class="manage-item"><span>${esc(n)}</span><div class="action-btns-group">${typeSel(n)}${catSel(n)}<button onclick="moveBookMethod(${i},-1)" style="${bs};background:#7f8c8d" title="위로">▲</button><button onclick="moveBookMethod(${i},1)" style="${bs};background:#7f8c8d" title="아래로">▼</button><button class="btn-warning" onclick="editBookMethod(${i})" style="${bs}">수정</button><button class="btn-danger" onclick="deleteBookMethod(${i})" style="${bs}">삭제</button></div></div>`).join('')
+                const appPays = appCats().flatMap(c => payMethods.filter(p => payCat(p) === c));
+                const paySel = key => bookTypeOf(key) === '어플' ? `<select title="연결 결제수단" onchange="setBookPay('${esc(key).replace(/'/g, "\\'")}', this.value)" style="width:auto;padding:3px 8px;font-size:13px"><option value="">결제수단 선택</option>${appPays.map(p => `<option ${bookPayOf(key) === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>` : '';
+                btl.innerHTML = BOOK_LIST.map((n, i) => `<div class="manage-item"><span>${esc(n)}</span><div class="action-btns-group">${paySel(n)}${typeSel(n)}${catSel(n)}<button onclick="moveBookMethod(${i},-1)" style="${bs};background:#7f8c8d" title="위로">▲</button><button onclick="moveBookMethod(${i},1)" style="${bs};background:#7f8c8d" title="아래로">▼</button><button class="btn-warning" onclick="editBookMethod(${i})" style="${bs}">수정</button><button class="btn-danger" onclick="deleteBookMethod(${i})" style="${bs}">삭제</button></div></div>`).join('')
                     + `<div class="manage-item"><span>기타(직접 입력)</span><div class="action-btns-group">${typeSel('기타')}${catSel('기타')}</div></div>`;
             }
             const listHtml = (key, arr) => arr.map((n, i) => `<div class="manage-item"><span>${esc(n)}</span><div class="action-btns-group"><button class="btn-warning" onclick="editListItem('${key}',${i})" style="width:auto;padding:4px 8px;font-size:12px">수정</button><button class="btn-danger" onclick="deleteListItem('${key}',${i})" style="width:auto;padding:4px 8px;font-size:12px">삭제</button></div></div>`).join('') || '<div style="color:#888;font-size:13px;padding:6px">등록된 항목이 없습니다.</div>';
@@ -2214,6 +2343,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const dal = document.getElementById('depAcctManageList'); if (dal) dal.innerHTML = listHtml('depositAccounts', depositAccounts);
             const dcl = document.getElementById('depCatManageList'); if (dcl) dcl.innerHTML = listHtml('depositCategories', depositCategories);
             const ap = document.getElementById('incenAlbaPay'); if (ap) ap.value = (Number(incenSettings.albaPay) || 0).toLocaleString();
+            { const ck = document.getElementById('dayDiscChk'), es = document.getElementById('dayDiscEndSel');
+              if (ck) ck.checked = dayDiscOn;
+              if (es) { if (!es.options.length) es.innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${hourLabel(h)}</option>`).join(''); es.value = String(dayDiscEnd); es.disabled = !dayDiscOn; } }
             const courseListContainer = document.getElementById('courseManageList');
             if (courseListContainer) {
                 let html = '';
@@ -2227,6 +2359,8 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                     const psel = MP ? `<select onchange="setCoursePeople(${idx}, this.value)" style="width:100%;padding:4px 2px;font-size:13px">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<option ${n === np ? 'selected' : ''}>${n}</option>`).join('')}</select>` : '';
                     const incCell = np > 1 ? `<span style="text-align:center;color:#888;font-size:11px">아래 참고</span>` : `<input value="${(courseIncen[course] || 0).toLocaleString()}" oninput="formatCurrencyInput(this)" onchange="setCourseIncen(${idx}, this.value)" style="${inpS}">`;
                     html += `<div class="manage-item" style="display:block;padding:8px 10px"><div style="${G}">${psel}<b style="font-size:15px">${esc(course)}</b>${pin('app', pr.app)}${pin('cash', pr.cash)}${pin('card', pr.card)}${incCell}${btns}</div>`;
+                    if (dayDiscOn) { const dp = coursePriceDay[course] || {}, din = k => `<input value="${Number(dp[k]) ? Number(dp[k]).toLocaleString() : ''}" placeholder="일반가" oninput="formatCurrencyInput(this)" onchange="setCourseDayPrice(${idx}, '${k}', this.value)" style="${inpS};border-color:#e67e22">`;
+                        html += `<div style="${G};margin-top:5px">${MP ? '<span></span>' : ''}<span style="padding-left:10px;color:#e67e22;font-weight:bold;font-size:12px">└ 주간할인</span>${din('app')}${din('cash')}${din('card')}<span></span><span></span></div>`; }
                     if (np > 1) {
                         const parts = partsOf(course), sumShare = parts.reduce((t, p) => t + (Number(p.share) || 0), 0);
                         parts.forEach((p, j) => {
@@ -2299,9 +2433,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             let opts = [], fixed = '';
             if (plan === '현장') opts = payMethods.filter(p => ['현금', '계좌', '카드'].includes(payCat(p)));
             else if (plan === '선결제') {
-                if (route === '하이타이') { fixed = byCat('하이패스')[0] || '하이패스'; opts = [fixed]; }
-                else if (route === '마통') { fixed = byCat('바로결제')[0] || '바로결제'; opts = [fixed]; }
-                else opts = [...byCat('바로결제'), ...byCat('하이패스')];
+                const link = bookPayOf(route);   // ver.69 예약경로에 연결된 결제수단 (설정 › 예약방법)
+                if (link) { fixed = link; opts = [fixed]; }
+                else opts = appCats().flatMap(c => byCat(c));
             }
             el.innerHTML = '<option value="">결제수단(예정)</option>' + opts.map(p => `<option>${esc(p)}</option>`).join('');
             el.disabled = !plan;
@@ -2825,6 +2959,15 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (!editId) { if (activeRes) itemData.resId = activeRes; else itemData.walkin = true; }
             else { if (prev && prev.resId) itemData.resId = prev.resId; if (prev && prev.walkin) itemData.walkin = true; }
             if (document.getElementById('isPayer').checked) itemData.payer = true;
+            if (!parts) { const pi = priceInfo(itemData.course, itemData.bookingMethod, itemData.payMethod, formDayMin()); if (pi.disc && itemData.price === pi.v) itemData.dayDisc = true; }
+            { // ver.67 계좌 입금·어플 선결제(지명비 계좌 포함)는 비고에 입금자명/어플 닉네임 필수
+              const ty = m => m ? payTypeOf(m) : '', nomAcct = itemData.nominated && (itemData.nomPay === '계좌' || (itemData.nomMix || []).some(x => payCat(x.m) === '계좌'));
+              const acct = ty(itemData.payMethod) === '계좌' || (itemData.pay2 && ty(itemData.pay2.method) === '계좌') || nomAcct;
+              const isApp = m => !!m && SETTLE_M.includes(payCat(m)) && payCat(m) !== '카드', app = isApp(itemData.payMethod) || (itemData.pay2 && isApp(itemData.pay2.method));
+              if ((acct || app) && !itemData.note) {
+                  showNotice('비고를 적어 주세요', [acct ? '💳 <b>계좌 입금</b>이 있습니다. 비고에 <b>계좌 입금자명</b>을 적어 주세요.' : '', app ? '📱 <b>어플 선결제</b>입니다. 비고에 <b>선결제 어플 닉네임</b>을 적어 주세요.' : ''].filter(Boolean).join('<br>'), () => document.getElementById('note').focus());
+                  return;
+              } }
 
             if (editId) {
                 const index = salesData.findIndex(item => item.id === Number(editId));
@@ -3040,7 +3183,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const same = nomFee > 0 && nomCat && payCat(it.payMethod) === nomCat;
             const nomPart = nomFee > 0 && !same ? ` / 지명 ${[['현금', ns.cash], ['계좌', ns.acct], ['카드', ns.card]].filter(x => x[1]).map(x => x[0] + ' ' + x[1].toLocaleString() + '원').join(' + ')}` : '';
             const l1 = (`${no}. ${it.course || ''} ${it.payMethod || ''}${same ? '(지명)' : ''} ${((Number(it.price) || 0) + (same ? nomFee : 0)).toLocaleString()}원` + (p2 ? ` + ${p2.method} ${Number(p2.amount).toLocaleString()}원` : '') + nomPart + (sl ? ` + 수면(${sl.method}) ${Number(sl.amount).toLocaleString()}원` : '')).replace(/\s+/g, ' ');
-            const l2 = [it.bookingMethod, it.customerType].filter(Boolean).join(' ');
+            const l2 = [it.bookingMethod, it.customerType].filter(Boolean).join(' ') + (it.dayDisc ? '(주간할인)' : '');
             return [l1, l2].filter(Boolean).join('\n');
         }
         function copyText(txt) {
@@ -3318,7 +3461,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 const tags = [i.group ? '👥일행' + (gl[i.group] || '') : '', i.resId ? '예약#' + (rno[i.resId] || '') : '', i.nominated ? '✓지명' : ''].filter(Boolean).join(' ');
                 return `<div class="ml-row${fin ? ' ml-fin' : ''}"><div class="ml-main">
                     <div class="ml-l1"><span class="ml-no">${seq[i.id] || ''}</span><b>${esc(i.therapist || '')}</b><span>${esc(i.course || '')}</span>${payMark(i.payMethod)}${p2 ? '+' + payMark(p2.method) : ''}${sleepTag(i)}${tipTag(i)}<span class="ml-amt">${W(saleTotal(i))}원</span></div>
-                    <div class="ml-l2">${fmtT(i.startTime) || '-'}~${fmtT(i.endTime) || '-'} · ${esc([i.bookingMethod, i.customerType].filter(Boolean).join(' '))}${i.incen ? ' · 인센 ' + W(i.incen) : ''}${tags ? ' · ' + tags : ''} ${careBadge(i)}${i.note ? '<br>📝 ' + esc(i.note) : ''}</div>
+                    <div class="ml-l2">${i.roomNo ? `<b>${esc(/^\d+$/.test(String(i.roomNo).trim()) ? String(i.roomNo).trim() + '번방' : i.roomNo)}</b> · ` : ''}${fmtT(i.startTime) || '-'}~${fmtT(i.endTime) || '-'} · ${esc([i.bookingMethod, i.customerType].filter(Boolean).join(' '))}${i.incen ? ' · 인센 ' + W(i.incen) : ''}${tags ? ' · ' + tags : ''} ${careBadge(i)}${i.note ? '<br>📝 ' + esc(i.note) : ''}</div>
                 </div><div class="ml-btns">${kakaoBtn(i)}<button class="btn-danger" onclick="deleteItem(${i.id})">삭제</button></div></div>`; };
             const ord = [...sales].sort((a, b) => b.id - a.id), act = ord.filter(i => careState(i) !== 'done'), fin = ord.filter(i => careState(i) === 'done');
             box('salesMob').innerHTML = !sales.length ? '<div class="ml-empty">등록된 매출이 없습니다.</div>'
@@ -3327,7 +3470,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const rows = incenRows(date).rows;
             box('incenMob').innerHTML = !rows.length ? '<div class="ml-empty">이 날짜의 인센 내역이 없습니다.</div>'
                 : rows.map(r => { const cs = r.cells.filter(c => c && (c.course || c.amount)).map(c => esc(c.course || '추가') + ' ' + W(c.amount) + (c.nominated ? '(지명)' : '')).join(' · ');
-                    return `<div class="ml-row"><div class="ml-main"><div class="ml-l1"><b>${esc(r.name)}</b>${r.alba ? '<span class="alba-tag">알바</span>' : `<small>${r.nation}</small>`}<span>${r.count}회</span><span class="ml-st ${r.paid ? 'paid' : 'unpaid'}">${r.paid ? '지급완료' : '미지급'}</span><span class="ml-amt">${W(r.total)}원</span></div>
+                    return `<div class="ml-row"><div class="ml-main"><div class="ml-l1"><b>${esc(r.name)}</b>${r.alba ? '<span class="alba-tag">알바</span>' : `<small>${r.nation}</small>`}<span>${r.count}회</span>${r.alba || r.total <= 0 ? '' : `<span class="ml-st ${isSettled(r) ? 'paid' : 'unpaid'}">${isSettled(r) ? '정산' : '미정산'}</span>`}<span class="ml-amt">${W(r.total)}원</span></div>
                         <div class="ml-l2">${cs || '관리 없음'}${r.base ? ' · ' + (r.alba ? '일급 ' : '일당 ') + W(r.base) : ''}</div></div></div>`; }).join('')
                   + `<div class="ml-tot"><span>합계 ${rows.reduce((t, r) => t + r.count, 0)}회</span><span>${W(rows.reduce((t, r) => t + r.total, 0))}원</span></div>`;
             // 지출항목 / 계좌입금
@@ -3342,6 +3485,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         window.renderData = function() {
             renderSelectOptions();
             updateShiftUIState();
+            try { renderCounterShow(); } catch (e) {}
             
             const salesTableBody = document.getElementById('salesTableBody');
             const expenseTableBody = document.getElementById('expenseTableBody');
@@ -3405,7 +3549,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 
             const catSum = {}, catCnt = {}; let saleCnt = 0, nomAdd = 0;
             salesData.filter(i => i.date === selectedDate && isSale(i)).forEach(i => { const c = payCat(i.payMethod); catSum[c] = (catSum[c] || 0) + i.price; catCnt[c] = (catCnt[c] || 0) + 1; if (pay2Of(i)) { const c2 = payCat(i.pay2.method); catSum[c2] = (catSum[c2] || 0) + Number(i.pay2.amount); catCnt[c2] = (catCnt[c2] || 0) + 1; } if (sleepOf(i)) { const c3 = payCat(i.sleep.method); catSum[c3] = (catSum[c3] || 0) + Number(i.sleep.amount); } if (tipSum(i)) catSum['카드'] = (catSum['카드'] || 0) + tipSum(i); saleCnt++; if (i.nominated && incenSettings.nomInSales) { const ns = nomSplit(i); catSum['현금'] = (catSum['현금'] || 0) + ns.cash; catSum['계좌'] = (catSum['계좌'] || 0) + ns.acct; catSum['카드'] = (catSum['카드'] || 0) + ns.card; nomAdd += ns.cash + ns.acct + ns.card; } });
-            const ORDER = ['현금', '계좌', '카드', '바로결제', '하이패스'];
+            const ORDER = SALES_F.filter(f => f !== '기타');
             let salesBadgesHTML = `<span class="badge badge-total tx"><i class="tl">총매출<em class="scr">:</em></i><i class="ta">${(dayTotal + nomAdd).toLocaleString()}원</i><i class="tn"><em class="scr">/ </em>${saleCnt}<em class="scr"> </em>건</i></span>`;
             [...ORDER, ...(catSum['기타'] ? ['기타'] : [])].forEach(c => { salesBadgesHTML += `<span class="badge bx"><i class="bl">${Array.from(c).map(ch => `<b>${ch}</b>`).join('')}</i><i class="bc">:</i><i class="ba">${(catSum[c] || 0).toLocaleString()}원</i><i class="bn">/ ${catCnt[c] || 0} 건</i></span>`; });
             { const dd = salesData.filter(i => i.date === selectedDate && isSale(i)), nr = dd.filter(i => i.resId).length, nw = dd.filter(i => i.walkin).length; if (nr + nw) salesBadgesHTML += `<span class="badge">예약 ${nr}건 · 워크인 ${nw}건</span>`; }
@@ -3424,7 +3568,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         };
 
         // ================= 자동 집계 =================
-        const SALES_F = ['현금', '계좌', '카드', '바로결제', '하이패스', '기타'];
+        const SALES_F = ['현금', '계좌', '카드', '바로결제', '힐리바로', '하이패스', '기타'];   // ver.69 refreshPayCats()가 결제수단 설정에 맞춰 다시 채움
         const OUT_F = ['현금지출', '계좌지출', '개인지출', '한국인센', '태국인센'];
         const IN_F = ['계좌수금', '봉투입금', '봉투출금', '카드입금', '어플입금', '지명비계좌', '계좌입금'];
         const F_LABEL = { 봉투입금: '시재→봉투', 봉투출금: '봉투→시재' };   // 화면 표시 이름 (저장 키는 그대로)
@@ -3434,7 +3578,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         function payCat(m) {
             m = m || '';
+            if (payTypes[m] === '어플') return m;   // ver.69 결제수단 종류가 '어플'이면 그 이름으로 따로 집계·정산
             if (m.includes('현금')) return '현금';
+            if (m.includes('힐리')) return '힐리바로';   // ver.68 힐리바로는 바로결제와 따로 집계
             if (m.includes('바로') || m.includes('바결')) return '바로결제';
             if (m.includes('하이') || m.includes('하패')) return '하이패스';
             if (m.includes('카드')) return '카드';
@@ -3442,11 +3588,12 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             return '기타';
         }
         function dayAgg(date) {
-            const a = {}; [...SALES_F, ...OUT_F].forEach(k => a[k] = 0); a.알바 = 0;
+            const a = {}; [...SALES_F, ...OUT_F].forEach(k => a[k] = 0); a.알바 = 0; a.봉투지출 = 0;
             const txt = { 현금: [], 계좌: [], 개인: [] };
             let nomAcct = 0;
             salesData.filter(i => i.date === date).forEach(i => {
                 if (i.type === '인센지급') { /* 인센표 합계로 집계 */ }
+                else if (i.type === '기타지출' && i.payType === '봉투') { a.봉투지출 += i.price; }   // ver.64 봉투에서 낸 지출 (시재와 무관)
                 else if (i.type === '기타지출') {
                     const t = (i.payType === '계좌' || i.payType === '개인') ? i.payType : '현금';
                     a[t + '지출'] += i.price;
@@ -3469,9 +3616,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 else a[r.nation === '한국' ? '한국인센' : '태국인센'] += r.total;
             });
             const dc = dailyClose.find(d => d.date === date) || {};
-            a.계좌수금 = dc.accountCollect || 0; a.계좌입금 = (dc.accountDeposit || 0) + acctDeposits.filter(x => x.date === date).reduce((t, x) => t + (Number(x.price) || 0), 0); a.봉투입금 = dc.envelopeDeposit || 0; a.봉투출금 = dc.envelopeToCash || 0; a.당일계좌 = dc.startAcct || 0;
+            a.계좌수금 = dc.accountCollect || 0; a.계좌입금 = (dc.accountDeposit || 0) + acctDeposits.filter(x => x.date === date).reduce((t, x) => t + (Number(x.price) || 0), 0); a.봉투입금 = dc.envelopeDeposit || 0; a.봉투출금 = dc.envelopeToCash || 0; a.봉투수금 = dc.envelopeCollect || 0; a.당일계좌 = dc.startAcct || 0;
             const depSum = f => settleUnits().reduce((t, i) => { const r = settleMap[i.id]; return (r && r.depositDate === date && f(payCat(i.payMethod))) ? t + i.price - (Number(r.fee) || 0) : t; }, 0);
-            a.카드입금 = (dc.cardDeposit || 0) + depSum(m => m === '카드'); a.어플입금 = (dc.appDeposit || 0) + depSum(m => m === '바로결제' || m === '하이패스'); a.시재 = dc.startCash || 0;
+            a.카드입금 = (dc.cardDeposit || 0) + depSum(m => m === '카드'); a.어플입금 = (dc.appDeposit || 0) + depSum(m => m !== '카드' && SETTLE_M.includes(m)); a.시재 = dc.startCash || 0;
             a.txt = txt;
             return a;
         }
@@ -3688,11 +3835,11 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         // ================= 결제 형광펜 =================
         function nomAcctTag() { const c = '#ff7eb6'; return `<span class="pay-mark" style="font-size:11px;padding:0 4px;background:linear-gradient(transparent 8%, ${c} 8%, ${c} 94%, transparent 94%)">계좌</span>`; }
         function nomAcctMark() { const c = '#ff7eb6'; return `<span class="pay-mark" style="margin-left:2px;background:linear-gradient(transparent 8%, ${c} 8%, ${c} 94%, transparent 94%)">(계좌)</span>`; }
-        const PAY_COLORS = { 현금: '#8fe388', 계좌: '#ff9db8', 카드: '#7cc7ff', 바로결제: '#ffe34d', 하이패스: '#ffb454' };
+        const PAY_COLORS = { 현금: '#8fe388', 계좌: '#ff9db8', 카드: '#7cc7ff', 바로결제: '#ffe34d', 힐리바로: '#c39bff', 하이패스: '#ffb454' };
         // 2글자 단위 줄바꿈 (모바일 카드 화면에서는 줄바꿈 숨김)
         const br2 = t => { const a = Array.from(String(t || '')); const o = []; for (let i = 0; i < a.length; i += 2) o.push(esc(a.slice(i, i + 2).join(''))); return o.join('<br class="b2br">'); };
         function payMark(m, brk) {
-            const c = PAY_COLORS[payCat(m)], t = brk ? br2(m) : esc(m || '');
+            const c = PAY_COLORS[payCat(m)] || (SETTLE_M.includes(payCat(m)) ? '#c39bff' : undefined), t = brk ? br2(m) : esc(m || '');
             if (!c || !m) return t;
             return `<span class="pay-mark" style="${brk ? 'display:inline-block;text-align:center;padding:2px 6px;line-height:1.35;background:' + c + ';border-radius:3px' : 'background:linear-gradient(transparent 12%, ' + c + ' 12%, ' + c + ' 92%, transparent 92%)'}">${t}</span>`;
         }
@@ -3781,7 +3928,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 const alba = rowOv.alba !== undefined ? !!rowOv.alba : !!therapistAlba[k];
                 const base = alba ? ((has || attSet.has(k)) ? (rowOv.base !== undefined ? Number(rowOv.base) || 0 : Number(incenSettings.albaPay) || 0) : 0)   // 일일알바: 출근하면 일급
                     : has ? (rowOv.base !== undefined ? Number(rowOv.base) || 0 : baseDef) : 0;
-                return { key: k, name: k, cells, oi: oiArr, count, sum, base, baseOv: rowOv.base !== undefined, total: sum + base, nation: rowOv.nation || therapistNation[k] || r.nation || '태국', paid: !!rowOv.paid, alba, albaOv: rowOv.alba !== undefined };
+                return { key: k, name: k, cells, oi: oiArr, count, sum, base, baseOv: rowOv.base !== undefined, total: sum + base, nation: rowOv.nation || therapistNation[k] || r.nation || '태국', paid: !!rowOv.paid, paidOn: rowOv.paidOn || '', settled: rowOv.settled, alba, albaOv: rowOv.alba !== undefined };
             });
             return { rows, n };
         }
@@ -3789,10 +3936,10 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (!date) return;
             const wrap = document.getElementById('incenTableWrap'); if (!wrap) return;
             const { rows, n } = incenRows(date);
-            const un = rows.filter(r => !r.paid && r.total > 0), ue = document.getElementById('incenUnpaid');
-            ue.innerHTML = un.length ? `<div style="background:#fdecea;border:1px solid #f1a9a0;color:#922b21;border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:13px">⚠ <b>미지급 ${un.length}명</b> — ${un.map(r => `<b>${esc(r.name)}</b> (${W(r.total)}원)`).join(', ')}</div>` : '';
+            const un = rows.filter(r => !r.alba && r.total > 0 && !isSettled(r)), ue = document.getElementById('incenUnpaid');
+            ue.innerHTML = un.length ? `<div style="background:#fdecea;border:1px solid #f1a9a0;color:#922b21;border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:13px">⚠ <b>미정산 ${un.length}명</b> — ${un.map(r => `<b>${esc(r.name)}</b> (${W(r.total)}원)`).join(', ')} · 마감 때 금고에서 인센을 빼고 [미정산]을 눌러 정산하세요.</div>` : '';
             const nDiff = rows.reduce((t, r) => t + r.cells.filter(c => stdDiff(c) !== null).length, 0);
-            let html = (nDiff ? `<div class="no-print std-bar">⚠ 코스 기준금액과 다른 칸 <b>${nDiff}개</b> (주황 테두리) — <button type="button" onclick="stdIcAll('${date}')">모두 코스 기준금액으로 변경</button> <small>또는 칸마다 '기준↻'을 눌러 개별 변경</small></div>` : '') + '<table class="it"><thead><tr><th>이름</th>' + Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('') + '<th>횟수</th><th>일당</th><th>합계</th><th>구분</th><th>알바</th><th>지급</th></tr></thead><tbody>';
+            let html = (nDiff ? `<div class="no-print std-bar">⚠ 코스 기준금액과 다른 칸 <b>${nDiff}개</b> (주황 테두리) — <button type="button" onclick="stdIcAll('${date}')">모두 코스 기준금액으로 변경</button> <small>또는 칸마다 '기준↻'을 눌러 개별 변경</small></div>` : '') + '<table class="it"><thead><tr><th>이름</th>' + Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('') + '<th>횟수</th><th>일당</th><th>합계</th><th>구분</th><th>알바</th><th>정산</th></tr></thead><tbody>';
             if (!rows.length) html += `<tr><td colspan="${n + 7}" style="padding:18px;color:#888">이 날짜에 등록된 매출/인센이 없습니다. (예약장부에서 관리사를 '가능'으로 바꾸면 바로 표시됩니다)</td></tr>`;
             rows.forEach((r, ri) => {
                 const _st = (window.__incFold || {})[r.name], _fold = _st === undefined ? (window.__foldDef !== undefined ? window.__foldDef : mobFold !== 'unfold') : _st;
@@ -3804,12 +3951,13 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 html += `<td><b>${r.count}</b></td><td class="${r.baseOv ? 'ov' : ''}"><input class="cell" data-f="${ri}-b" value="${r.base ? r.base.toLocaleString() : ''}" placeholder="0" onchange="setIcRow('${date}',${ri},'base',this.value)">${r.baseOv ? `<span class="rs" onclick="setIcRow('${date}',${ri},'base','')">↺</span>` : ''}</td><td style="font-weight:bold;color:#c0392b">${W(r.total)}</td>`;
                 html += r.alba ? `<td style="color:#8e44ad;font-weight:bold;font-size:12px">현금지출</td>` : `<td><select style="width:auto;padding:4px" onchange="setIcRow('${date}',${ri},'nation',this.value)"><option ${r.nation === '태국' ? 'selected' : ''}>태국</option><option ${r.nation === '한국' ? 'selected' : ''}>한국</option></select></td>`;
                 html += `<td class="${r.albaOv ? 'ov' : ''}"><input type="checkbox" title="일일알바 (일급 자동 기입 · 현금지출 처리)" ${r.alba ? 'checked' : ''} onchange="setIcRow('${date}',${ri},'alba',this.checked)" style="width:18px;height:18px;padding:0;accent-color:#8e44ad"></td>`;
-                html += `<td><button class="${r.paid ? 'btn-status-paid' : 'btn-status-unpaid'}" onclick="setIcRow('${date}',${ri},'paid',${!r.paid})">${r.paid ? '지급완료' : '미지급'}</button></td></tr>`;
+                html += r.alba || r.total <= 0 ? `<td>-</td></tr>` : `<td><button class="settle-btn ${isSettled(r) ? 'btn-status-paid' : 'btn-status-unpaid'}" onclick="setIcRow('${date}',${ri},'settle',${!isSettled(r)})">${isSettled(r) ? '정산' : '미정산'}</button></td></tr>`;
             });
             const inc = rows.filter(r => !r.alba), al = rows.filter(r => r.alba).reduce((t, r) => t + r.total, 0);
             const tot = inc.reduce((t, r) => t + r.total, 0), th = inc.filter(r => r.nation === '태국').reduce((t, r) => t + r.total, 0);
             html += `</tbody><tfoot><tr><td>합계</td><td colspan="${n}"></td><td>${rows.reduce((t, r) => t + r.count, 0)}</td><td></td><td style="color:#c0392b">${W(tot)}${al ? `<br><small style="color:#8e44ad">알바 ${W(al)}</small>` : ''}</td><td colspan="3"></td></tr></tfoot></table>`;
             wrap.innerHTML = html;
+            renderIncenWait(date);
             mobLabels();
             document.getElementById('incenBadgesContainer').innerHTML = `<span class="badge badge-incen-total">인센 합계: ${W(tot)}원</span><span class="badge${th ? '' : ' zero'}">태국: ${W(th)}원</span><span class="badge${tot - th ? '' : ' zero'}">한국: ${W(tot - th)}원</span>${al ? `<span class="badge" style="background:#f3e8fa;color:#6c3483">알바(현금지출): ${W(al)}원</span>` : ''}`;
         }
@@ -3861,6 +4009,10 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (field === 'base') { if (String(val).trim() === '') delete o.base; else o.base = parseCurrencyValue(String(val)); }
             else if (field === 'nation') { o.nation = val; therapistNation[r.key] = val; }   // 한 번 고른 국적은 다음 날부터 기본값
             else if (field === 'alba') { if (!!val === !!therapistAlba[r.key]) delete o.alba; else o.alba = !!val; delete o.base; }
+            else if (field === 'settle') {   // ver.64 정산 ↔ 미정산
+                if (!canSettle(date)) { alert('지난 영업일의 정산은 관리자만 바꿀 수 있습니다.\n[🔒 장부보기]에서 관리자 비밀번호를 넣은 뒤 바꿔 주세요.'); return; }
+                if (val) { o.settled = r.total; o.settledAt = Date.now(); } else { delete o.settled; delete o.settledAt; }
+            }
             else o[field] = val;
             incenOv[k] = o;
             syncToFirebase(); deferRender(() => { renderIncenTable(date); renderDailyClose(date); });
@@ -3928,7 +4080,216 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             window.__hourShown = key; try { localStorage.setItem(STORE.ls + 'hourShown', key); } catch (e) {}
             openHourModal(false);
         }, 20000);
-        window.setBusinessCutoff = function(v) { businessCutoff = Math.max(0, Math.min(9, parseInt(v) || 0)); syncToFirebase(); };
+        window.setBusinessCutoff = function(v) { businessCutoff = Math.max(0, Math.min(11, parseInt(v) || 0)); syncToFirebase(); renderBizPreview(); applyDateLock(true); };
+        // ================= ver.64 영업시간 · 날짜 잠금(장부보기) =================
+        function hourLabel(h) { h = Number(h) || 0; return h === 0 ? '자정 (0시)' : h < 12 ? '오전 ' + h + '시' : h === 12 ? '오후 12시' : '오후 ' + (h - 12) + '시'; }
+        function hm12(d) { const h = d.getHours(), m = d.getMinutes(); return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + String(m).padStart(2, '0'); }
+        window.setDayDisc = function(on) { dayDiscOn = !!on; syncToFirebase(); renderAdminManageLists(); try { autoPrice(); } catch (e) {} };
+        window.setDayDiscEnd = function(v) { dayDiscEnd = Math.max(0, Math.min(23, parseInt(v) || 0)); syncToFirebase(); try { autoPrice(); } catch (e) {} };
+        window.setCourseDayPrice = function(idx, key, val) { const c = courses[idx]; coursePriceDay[c] = Object.assign({ app: 0, cash: 0, card: 0 }, coursePriceDay[c]); coursePriceDay[c][key] = parseCurrencyValue(String(val)); syncToFirebase(); try { autoPrice(); } catch (e) {} };
+        window.setBizStart = function(v) { bizStart = Math.max(0, Math.min(23, parseInt(v) || 0)); syncToFirebase(); renderBizPreview(); applyDateLock(true); };
+        window.setBizMargin = function(v) { bizMargin = Math.max(0, Math.min(3, parseInt(v) || 0)); syncToFirebase(); renderBizPreview(); applyDateLock(true); };
+        function bizHintText(ymd) {
+            const w = bizWin(ymd), ws = new Date(w[0]), we = new Date(w[1]);
+            const nx = (d, base) => (localYmd(d) !== base ? '익일 ' : '') + hm12(d);
+            return { hours: `${hm12(w[2])} ~ ${nx(w[3], ymd)}`, input: bizMargin ? `${hm12(ws)} ~ ${nx(we, ymd)}` : '' };
+        }
+        function renderBizPreview() {
+            const el = document.getElementById('bizPreview'); if (!el) return;
+            const d = counterDate(), w = bizWin(d), md = x => `${x.getMonth() + 1}월 ${x.getDate()}일`, ws = new Date(w[0]), we = new Date(w[1]);
+            el.innerHTML = `📅 <b>${md(w[2])} 영업일</b> = ${md(w[2])} ${hm12(w[2])} ~ ${md(w[3])} ${hm12(w[3])}<br>✏️ 카운터 입력 가능: ${md(ws)} <b>${hm12(ws)}</b> ~ ${md(we)} <b>${hm12(we)}</b><br>⏭ 그 사이 시간에 열면 <b>곧 시작할 영업일</b>로 입력합니다. (지난 영업일은 불가)`;
+        }
+        function dateLocked() { return !IS_PHONE && !dateUnlocked; }
+        function canSettle(date) { return IS_PHONE || dateUnlocked || date === counterDate(); }
+        window.dateLockGuard = function(e) {
+            if (!dateLocked()) return;
+            if (e.type === 'keydown' && (e.key === 'Tab' || e.key === 'Shift')) return;
+            e.preventDefault(); openBookView();
+        };
+        function applyDateLock(force) {
+            const di = document.getElementById('date'); if (!di) return;
+            const locked = dateLocked();
+            di.readOnly = locked; di.classList.toggle('date-locked', locked);
+            if (locked && di.value !== counterDate() && (force || true)) { di.value = counterDate(); try { localStorage.setItem(STORE.ls + 'lastWorkDate', di.value); } catch (e) {} updateDayOfWeek(); renderData(); }
+            const btn = document.getElementById('bookViewBtn'); if (btn) { btn.textContent = dateUnlocked ? '🔓 장부보기' : '🔒 장부보기'; btn.classList.toggle('unlocked', dateUnlocked); }
+            const hint = document.getElementById('bizHint');
+            if (hint) { const h = bizHintText(counterDate()); hint.innerHTML = di.value === counterDate() ? `🕐 <b>오늘 영업일</b> · 영업시간 ${h.hours}${h.input ? ` (입력 가능 ${h.input})` : ''}` : `📖 지난 장부 보기 · 오늘 영업일은 ${counterDate().slice(5).replace('-', '/')}`; }
+            const bn = document.getElementById('dateBanner');
+            if (bn) {
+                const show = !IS_PHONE && dateUnlocked && di.value && di.value !== counterDate();
+                bn.style.display = show ? 'flex' : 'none';
+                if (show) { const p = di.value.split('-'); bn.innerHTML = `<span style="font-size:20px">⚠</span><span style="flex:1"><b>지금 ${+p[1]}월 ${+p[2]}일 장부를 보고 있습니다.</b> 오늘이 아닌 날짜입니다. <small style="opacity:.85">(관리자 잠금 해제 · 이 창에만 적용 · 창을 닫으면 다시 잠김)</small></span><button style="background:#27ae60" onclick="bookToday()">오늘로 돌아가기</button><button style="background:#34495e" onclick="bookRelock()">🔒 다시 잠그기</button>`; }
+            }
+            renderCounterShow();
+        }
+        window.bookToday = function() { const di = document.getElementById('date'); di.value = counterDate(); onWorkDateChange(); };
+        window.bookRelock = function() { dateUnlocked = false; try { sessionStorage.removeItem(STORE.ls + 'dateUnlock'); } catch (e) {} bookToday(); applyDateLock(true); };
+        window.openBookView = function() {
+            if (document.getElementById('bvOv')) return;
+            const cur = document.getElementById('date').value || counterDate(), d0 = counterDate(), p = d0.split('-');
+            const ov = document.createElement('div'); ov.className = 'bv-ov'; ov.id = 'bvOv';
+            ov.innerHTML = `<div class="bv-box"><h3>${dateUnlocked ? '🔓' : '🔒'} 장부보기</h3>
+                ${dateUnlocked ? '<div style="font-size:13px;margin-bottom:6px">관리자 잠금이 풀려 있습니다. 볼 날짜를 고르세요.</div>' : `<div style="font-size:13px;color:#d68910;line-height:1.6">오늘 영업일(${+p[1]}월 ${+p[2]}일)이 아닌 날짜는 <b>관리자 비밀번호</b>를 넣어야 볼 수 있습니다.</div>`}
+                <label>볼 날짜<input type="date" id="bvDate" value="${cur}"></label>
+                ${dateUnlocked ? '' : '<label>관리자 비밀번호<input type="password" id="bvPw" placeholder="비밀번호 입력" onkeydown="if(event.key===\'Enter\')bookViewOk()"></label>'}
+                <div class="bv-btns"><button onclick="bookViewOk()" style="background:#2980b9">확인</button><button onclick="bookViewClose()" style="background:#c0392b">취소 (오늘 장부)</button></div></div>`;
+            document.body.appendChild(ov);
+            setTimeout(() => { const f = document.getElementById(dateUnlocked ? 'bvDate' : 'bvPw'); if (f) f.focus(); }, 50);
+        };
+        function showNotice(title, html, after) {
+            const o = document.getElementById('bvOv'); if (o) o.remove();
+            const ov = document.createElement('div'); ov.className = 'bv-ov'; ov.id = 'bvOv';
+            ov.innerHTML = `<div class="bv-box"><h3>⚠ ${title}</h3><div style="font-size:14px;line-height:1.8">${html}</div><div class="bv-btns" style="grid-template-columns:1fr"><button id="bvNoticeOk" style="background:#2980b9">확인</button></div></div>`;
+            document.body.appendChild(ov);
+            const ok = document.getElementById('bvNoticeOk'); ok.onclick = () => { ov.remove(); if (after) after(); }; setTimeout(() => ok.focus(), 30);
+        }
+        window.bookViewClose = function() { const o = document.getElementById('bvOv'); if (o) o.remove(); };
+        window.bookViewOk = function() {
+            const d = document.getElementById('bvDate').value;
+            if (!dateUnlocked) {
+                if ((document.getElementById('bvPw') || {}).value !== ADMIN_PW) { alert('비밀번호가 일치하지 않습니다.'); const f = document.getElementById('bvPw'); if (f) { f.value = ''; f.focus(); } return; }
+                dateUnlocked = true; try { sessionStorage.setItem(STORE.ls + 'dateUnlock', '1'); } catch (e) {}
+            }
+            bookViewClose();
+            const di = document.getElementById('date'); di.value = d || counterDate(); onWorkDateChange();
+        };
+        setInterval(() => { try { const di = document.getElementById('date'); if (dateLocked() && di && di.value !== counterDate()) applyDateLock(true); } catch (e) {} }, 60000);
+        // 폰: 카운터 이름을 글자로 (주간 ○○ / 야간 ○○, 종일이면 ○○)
+        function renderCounterShow() {
+            const el = document.getElementById('counterShow'), date = (document.getElementById('date') || {}).value; if (!el || !date) return;
+            const by = { 주간: [], 야간: [], 기타: [] };
+            [...salesData.filter(i => i.date === date), ...acctDeposits.filter(x => x.date === date)].forEach(i => {
+                const n = String(i.counterStaff || '').trim(); if (!n || n === '-') return;
+                const k = i.shiftType === '주간' || i.shiftType === '야간' ? i.shiftType : '기타';
+                if (!by[k].includes(n)) by[k].push(n);
+            });
+            if (shiftTypeActive && by.주간.length && by.야간.length) el.innerHTML = `<span class="sh-d">주간</span> ${esc(by.주간.join(', '))}<span class="sh-sep">/</span><span class="sh-n">야간</span> ${esc(by.야간.join(', '))}`;
+            else { const all = [...new Set([...by.주간, ...by.야간, ...by.기타])]; el.innerHTML = all.length ? esc(all.join(', ')) : '<span style="opacity:.6">카운터 –</span>'; }
+        }
+        // ================= ver.64 봉투금액 =================
+        window.setEnvStart = function(k, v) {
+            if (k === 'date') envStartDate = v || ''; else envStartAmt = parseCurrencyValue(String(v));
+            syncToFirebase(); renderData(); try { renderLedger(); } catch (e) {}
+        };
+        function envFlow(d) {
+            const dc = dailyClose.find(x => x.date === d) || {}, ov = f => overrides[d + '|' + f];
+            const inn = ov('봉투입금') !== undefined ? Number(ov('봉투입금')) || 0 : Number(dc.envelopeDeposit) || 0;
+            const toCash = ov('봉투출금') !== undefined ? Number(ov('봉투출금')) || 0 : Number(dc.envelopeToCash) || 0;
+            const spend = salesData.filter(i => i.date === d && i.type === '기타지출' && i.payType === '봉투').reduce((t, i) => t + (Number(i.price) || 0), 0);
+            return { in: inn, toCash, collect: Number(dc.envelopeCollect) || 0, spend, start: (dc.startEnv !== undefined && dc.startEnv !== null && dc.startEnv !== '') ? Number(dc.startEnv) || 0 : null };
+        }
+        function envBalance(through) {   // 시작일 ~ through 까지 반영한 봉투 금액
+            const ds = new Set([...dailyClose.map(x => x.date), ...salesData.filter(i => i.type === '기타지출' && i.payType === '봉투').map(i => i.date), ...Object.keys(overrides).filter(k => /\|봉투(입금|출금)$/.test(k)).map(k => k.split('|')[0])]);
+            let b = Number(envStartAmt) || 0;
+            [...ds].filter(d => d && d <= through && (!envStartDate || d >= envStartDate)).sort().forEach(d => { const f = envFlow(d); if (f.start !== null) b = f.start; b += f.in - f.toCash - f.collect - f.spend; });
+            return b;
+        }
+        function renderEnvBox(date) {
+            const box = document.getElementById('dcEnvBox'); if (!box) return;
+            const prev = (() => { const x = new Date(date + 'T00:00:00'); x.setDate(x.getDate() - 1); return localYmd(x); })();
+            const f = envFlow(date), before = f.start !== null ? f.start : envBalance(prev), out = f.toCash + f.collect + f.spend, now = before + f.in - out;
+            const L = (x, y, c) => `<div class="lr ${c || ''}"><span>${x}</span><b>${W(y)}원</b></div>`;
+            box.innerHTML = `<div class="env-pc">${L('전일 봉투 잔고', before)}${L('+ 시재→봉투', f.in)}${L('− 봉투→시재', -f.toCash)}${L('− 봉투지출', -f.spend)}${L('− 봉투수금', -f.collect)}${L('현재 봉투', now, 'tot')}</div>`
+                + `<div class="env-mob"><div class="env-eq"><div class="c"><small>잔고</small><b>${W(before)}</b></div><div class="op">+</div><div class="c"><small>입금</small><b>${W(f.in)}</b></div><div class="op">−</div><div class="c"><small>출금</small><b>${W(out)}</b></div><div class="op">=</div><div class="c now"><small>현재</small><b>${W(now)}</b></div></div></div>`;
+            requestAnimationFrame(fitEnv);
+        }
+        function fitEnv() {   // 폰 봉투 한 줄: 숫자가 칸보다 길면 네 숫자를 같은 크기로 줄임 (줄바꿈 없음)
+            const bs = [...document.querySelectorAll('#dcEnvBox .env-eq .c b')]; if (!bs.length || !bs[0].offsetParent) return;
+            bs.forEach(b => b.style.fontSize = '14px');
+            let f = 14; const over = () => bs.some(b => b.offsetWidth > b.parentNode.clientWidth);
+            while (over() && f > 8) { f -= 0.5; bs.forEach(b => b.style.fontSize = f + 'px'); }
+        }
+        window.addEventListener('resize', () => { try { fitEnv(); } catch (e) {} });
+        // ================= ver.64 인센 정산 · 지급 대기 =================
+        function isSettled(r) { return r.settled !== undefined && r.settled !== null && Number(r.settled) === Number(r.total) && r.total > 0; }
+        window.setIcPaid = function(date, key, val) {
+            const k = icKey(date, key, 'row'), o = Object.assign({}, incenOv[k] || {});
+            if (val) { o.paid = true; o.paidOn = counterDate(); } else { delete o.paid; delete o.paidOn; }
+            incenOv[k] = o; syncToFirebase(); renderIncenWait(document.getElementById('date').value);
+        };
+        function renderIncenWait(viewDate) {
+            const card = document.getElementById('incenWaitCard'); if (!card) return;
+            const today = counterDate();
+            if (!incenSettleFrom) { incenSettleFrom = today; syncToFirebase(); }
+            if (viewDate !== today) { card.style.display = 'none'; return; }
+            const dates = [...new Set(salesData.filter(i => i.date && i.date >= incenSettleFrom && i.date < today).map(i => i.date))].sort().reverse();
+            const items = [];
+            dates.forEach(d => incenRows(d).rows.forEach(r => {
+                if (r.alba || r.total <= 0) return;
+                if (r.paid && r.paidOn !== today) return;   // 지급 끝 (오늘 지급한 것은 되돌릴 수 있게 보여 줌)
+                items.push({ d, key: r.key, name: r.name, amt: isSettled(r) ? Number(r.settled) : r.total, settled: isSettled(r), paid: r.paid });
+            }));
+            if (!items.length) { card.style.display = 'none'; return; }
+            card.style.display = '';
+            const due = items.filter(x => !x.paid && x.settled), uns = items.filter(x => !x.paid && !x.settled);
+            document.getElementById('incenWaitBadge').innerHTML = (due.length ? `<span class="badge" style="background:#c0392b;color:#fff">미지급 ${due.length}건 · ${W(due.reduce((t, x) => t + x.amt, 0))}원</span>` : '<span class="badge" style="background:#27ae60;color:#fff">지급할 인센 없음</span>') + (uns.length ? `<span class="badge" style="background:#7f8c8d;color:#fff">미정산 ${uns.length}건</span>` : '');
+            document.getElementById('incenWaitGrid').innerHTML = items.map(x => `<div class="iw-item"><span class="d">${x.d.slice(5).replace('-', '/')}</span><span class="n">${esc(x.name)}</span><span class="a">${W(x.amt)}원</span>${x.paid ? `<button class="btn-status-paid" onclick="setIcPaid('${x.d}','${esc(x.key).replace(/'/g, "\\'")}',false)">지급</button>` : x.settled ? `<button class="btn-status-unpaid" onclick="setIcPaid('${x.d}','${esc(x.key).replace(/'/g, "\\'")}',true)">미지급</button>` : `<span class="tag" title="그날 정산되지 않았습니다. 관리자가 그 날짜 장부에서 정산해야 지급할 수 있습니다.">미정산</span>`}</div>`).join('');
+        }
+        // ================= ver.64 편집모드 (화면 글자 직접 바꾸기) =================
+        let editMode = false, __textObs = null;
+        function applyTextOv(root) {
+            if (!root) return;
+            const has = Object.keys(textOv).length;
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || (p.closest && p.closest('#editBar,.bv-ov'))) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; } });
+            let n; while ((n = w.nextNode())) {
+                const v = n.nodeValue, tr = v.trim(); if (!tr) continue;
+                const key = n.__o !== undefined ? n.__o : tr;
+                if (has && textOv[key] !== undefined) { if (tr !== textOv[key]) { n.__o = key; n.nodeValue = v.replace(tr, textOv[key]); } }
+                else if (n.__o !== undefined) { const o = n.__o; delete n.__o; n.nodeValue = v.replace(tr, o); }
+            }
+        }
+        function startTextObs() {
+            if (__textObs || !window.MutationObserver) return;
+            __textObs = new MutationObserver(ms => { if (!Object.keys(textOv).length) return; ms.forEach(m => m.addedNodes.forEach(nd => { if (nd.nodeType === 3) applyTextOv(nd.parentNode); else if (nd.nodeType === 1) applyTextOv(nd); })); });
+            __textObs.observe(document.body, { childList: true, subtree: true });
+        }
+        setTimeout(startTextObs, 0);
+        window.openEditMode = function() {
+            if (editMode) return;
+            const ov = document.createElement('div'); ov.className = 'bv-ov'; ov.id = 'bvOv';
+            ov.innerHTML = `<div class="bv-box"><h3>✏️ 편집모드</h3><div style="font-size:13px;line-height:1.6">화면의 글자를 눌러 직접 바꿀 수 있습니다. 바꾼 글자는 이 매장의 모든 PC·폰에 적용됩니다.</div><label>관리자 비밀번호<input type="password" id="bvPw" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')editModeOk()"></label><div class="bv-btns"><button onclick="editModeOk()" style="background:#2980b9">확인</button><button onclick="bookViewClose()" style="background:#c0392b">취소</button></div></div>`;
+            document.body.appendChild(ov); setTimeout(() => document.getElementById('bvPw').focus(), 50);
+        };
+        window.editModeOk = function() {
+            if (document.getElementById('bvPw').value !== ADMIN_PW) { alert('비밀번호가 일치하지 않습니다.'); document.getElementById('bvPw').value = ''; return; }
+            bookViewClose(); editMode = true; document.body.classList.add('edit-mode');
+            const bar = document.createElement('div'); bar.id = 'editBar';
+            bar.innerHTML = `<span>✏️ <b>편집모드</b> — 바꿀 글자를 누르세요. (버튼·입력은 눌러지지 않습니다)</span><button style="background:#2980b9;color:#fff" onclick="editList()">바꾼 글자 목록</button><button style="background:#27ae60;color:#fff" onclick="editModeEnd()">편집 종료</button>`;
+            document.body.appendChild(bar);
+        };
+        window.editModeEnd = function() { editMode = false; document.body.classList.remove('edit-mode'); const b = document.getElementById('editBar'); if (b) b.remove(); document.querySelectorAll('.edit-hover').forEach(e => e.classList.remove('edit-hover')); };
+        const inEditUi = t => t && t.closest && t.closest('#editBar,.bv-ov');
+        ['mousedown', 'click', 'dblclick', 'focusin', 'change', 'submit'].forEach(ev => document.addEventListener(ev, e => {
+            if (!editMode || inEditUi(e.target)) return;
+            e.preventDefault(); e.stopPropagation();
+            if (ev !== 'click') return;
+            let node = null;
+            if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(e.clientX, e.clientY); if (r && r.startContainer.nodeType === 3) node = r.startContainer; }
+            if (!node || !node.nodeValue.trim()) { const el = e.target; node = el && [...el.childNodes].find(c => c.nodeType === 3 && c.nodeValue.trim()); }
+            if (!node) return;
+            editText(node);
+        }, true));
+        document.addEventListener('mouseover', e => { if (!editMode || inEditUi(e.target)) return; e.target.classList.add('edit-hover'); }, true);
+        document.addEventListener('mouseout', e => { if (e.target && e.target.classList) e.target.classList.remove('edit-hover'); }, true);
+        function editText(node) {
+            const cur = node.nodeValue.trim(), key = node.__o !== undefined ? node.__o : cur;
+            const ov = document.createElement('div'); ov.className = 'bv-ov'; ov.id = 'bvOv';
+            ov.innerHTML = `<div class="bv-box"><h3>✏️ 글자 바꾸기</h3><div style="font-size:13px;color:#888">원래 글자: <b>${esc(key)}</b></div><label>바꿀 글자<input type="text" id="eoVal" value="${esc(cur)}" onkeydown="if(event.key==='Enter')document.getElementById('eoSave').click()"></label>
+                <div class="bv-btns" style="grid-template-columns:1fr 1fr 1fr"><button id="eoSave" style="background:#2980b9">저장</button><button id="eoReset" style="background:#7f8c8d">원래대로</button><button onclick="bookViewClose()" style="background:#c0392b">취소</button></div>
+                <div style="font-size:12px;color:#888;margin-top:8px">같은 글자가 화면 여러 곳에 있으면 모두 함께 바뀝니다.</div></div>`;
+            document.body.appendChild(ov);
+            const inp = document.getElementById('eoVal'); setTimeout(() => { inp.focus(); inp.select(); }, 50);
+            document.getElementById('eoSave').onclick = () => { const v = inp.value.trim(); if (!v || v === key) delete textOv[key]; else textOv[key] = v; saveTextOv(); };
+            document.getElementById('eoReset').onclick = () => { delete textOv[key]; saveTextOv(); };
+        }
+        function saveTextOv() { bookViewClose(); syncToFirebase(); applyTextOv(document.body); }
+        window.editList = function() {
+            const ks = Object.keys(textOv);
+            const ov = document.createElement('div'); ov.className = 'bv-ov'; ov.id = 'bvOv';
+            ov.innerHTML = `<div class="bv-box"><h3>바꾼 글자 목록 (${ks.length})</h3><div class="eo-list">${ks.length ? ks.map((k, i) => `<div class="eo-row"><span>${esc(k)}</span><b>→ ${esc(textOv[k])}</b><button data-i="${i}" style="background:#7f8c8d">되돌리기</button></div>`).join('') : '<div style="padding:12px;color:#888">바꾼 글자가 없습니다.</div>'}</div><div class="bv-btns" style="grid-template-columns:1fr"><button onclick="bookViewClose()" style="background:#34495e">닫기</button></div></div>`;
+            document.body.appendChild(ov);
+            ov.querySelectorAll('.eo-row button').forEach(b => b.onclick = () => { delete textOv[ks[+b.dataset.i]]; syncToFirebase(); applyTextOv(document.body); bookViewClose(); editList(); });
+        };
         window.setNomInSales = function(v) { incenSettings.nomInSales = !!v; syncToFirebase(); renderData(); };
         window.setIncenSetting = function(key, val) {
             incenSettings[key] = parseCurrencyValue(String(val));
@@ -3936,12 +4297,27 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         };
 
         // ================= 카드·어플 정산 =================
-        const SETTLE_M = ['카드', '바로결제', '하이패스'];
-        const RATE_K = { 카드: 'rCard', 바로결제: 'rBaro', 하이패스: 'rHigh' };
-        const DELAY_K = { 카드: 'delayCard', 바로결제: 'delayBaro', 하이패스: 'delayHigh' };
+        const SETTLE_M = ['카드', '바로결제', '힐리바로', '하이패스'];
+        // ver.69 어플 결제 종류는 결제수단 설정에서 자동으로 늘어남 (수수료율·입금 지연 키도 자동)
+        const RATE_K = new Proxy({ 카드: 'rCard', 바로결제: 'rBaro', 힐리바로: 'rHeal', 하이패스: 'rHigh' }, { get: (o, k) => o[k] || 'r_' + String(k) });
+        const DELAY_K = new Proxy({ 카드: 'delayCard', 바로결제: 'delayBaro', 힐리바로: 'delayHeal', 하이패스: 'delayHigh' }, { get: (o, k) => o[k] || 'delay_' + String(k) });
+        const APP_FIXED = ['바로결제', '힐리바로', '하이패스'];
+        function appCats() {   // 어플 결제 집계 항목: 바로결제 · (힐리바로·새 어플들, 결제수단 순서) · 하이패스
+            const base = ['현금', '계좌', '카드', '바로결제', '하이패스', '기타'], ex = [];
+            payMethods.forEach(p => { const c = payCat(p); if (!base.includes(c) && !ex.includes(c)) ex.push(c); });
+            return ['바로결제', ...ex, '하이패스'];
+        }
+        function refreshPayCats() {
+            const ap = appCats();
+            SALES_F.splice(0, SALES_F.length, '현금', '계좌', '카드', ...ap, '기타');
+            ALL_F.splice(0, ALL_F.length, ...SALES_F, ...OUT_F, ...IN_F);
+            SETTLE_M.splice(0, SETTLE_M.length, '카드', ...ap);
+            ap.forEach(m => { if (settleSettings[DELAY_K[m]] === undefined) settleSettings[DELAY_K[m]] = 45; });
+        }
+        window.refreshPayCats = refreshPayCats;
         const dayDiff = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
         const addDays = (d, n) => { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return localYmd(x); };
-        function getSt(ym) { return Object.assign({ startCash: 0, startAcct: 0, rCard: 3, rBaro: 6.6, rHigh: 6.6, realCash: '', realAcct: '' }, monthSettings[ym] || {}); }
+        function getSt(ym) { const d = { startCash: 0, startAcct: 0, rCard: 3, rBaro: 6.6, rHeal: 6.6, rHigh: 6.6, realCash: '', realAcct: '' }; SETTLE_M.forEach(m => { if (d[RATE_K[m]] === undefined) d[RATE_K[m]] = 6.6; }); return Object.assign(d, monthSettings[ym] || {}); }
         function methodDaySales(m) {
             const map = {};
             settleUnits().forEach(i => { if (payCat(i.payMethod) === m) map[i.date] = (map[i.date] || 0) + i.price; });
@@ -4023,8 +4399,8 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             return out;
         }
         function unpaidIncenPast() {
-            const today = getBusinessDate(), from = addDays(today, -60), byName = {};
-            [...new Set(salesData.filter(i => i.date && i.date < today && i.date >= from).map(i => i.date))].sort().forEach(date => {
+            const today = getBusinessDate(), from = addDays(today, -60), byName = {}, legacyTo = incenSettleFrom || today;
+            [...new Set(salesData.filter(i => i.date && i.date < today && i.date < legacyTo && i.date >= from).map(i => i.date))].sort().forEach(date => {
                 incenRows(date).rows.forEach(r => {
                     if (r.paid || r.total <= 0) return;
                     const m = byName[r.name] || (byName[r.name] = { name: r.name, days: 0, total: 0, oldest: date });
@@ -4188,9 +4564,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (!rcDep) rcDep = getBusinessDate();
             let cum = 0;
             const rows = rcItems().map(i => { cum += i.price; return `<tr><td><input type="checkbox" style="width:18px;height:18px;padding:0" ${rcChecked[i.id] ? 'checked' : ''} onchange="rcToggle(${i.id},this.checked)"></td><td>${i.date}</td><td>${i.startTime || '-'}</td><td>${esc(i.therapist || '')}</td><td>${esc(i.course || '')}</td><td>${W(i.price)}</td><td style="text-align:left">${esc(i.note || '')}</td><td>${W(cum)}</td></tr>`; }).join('') || '<tr><td colspan="8" style="padding:16px;color:#888">미정산 매출이 없습니다.</td></tr>';
-            return `<div class="dc-box no-print" id="rcBox" style="margin-top:12px"><h4>📱 어플 입금 대조 <small style="font-weight:normal;color:#888">— 바로결제·하이패스 (통입금)</small></h4>
+            return `<div class="dc-box no-print" id="rcBox" style="margin-top:12px"><h4>📱 어플 입금 대조 <small style="font-weight:normal;color:#888">— ${SETTLE_M.filter(m => m !== '카드').join('·')} (통입금)</small></h4>
                 <div class="dc-inputs" style="margin-top:0">
-                    <label>종류<select onchange="rcSetMethod(this.value)"><option ${rcMethod === '바로결제' ? 'selected' : ''}>바로결제</option><option ${rcMethod === '하이패스' ? 'selected' : ''}>하이패스</option></select></label>
+                    <label>종류<select onchange="rcSetMethod(this.value)">${SETTLE_M.filter(m => m !== '카드').map(m => `<option ${rcMethod === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
                     <label>입금일<input type="date" value="${rcDep}" onchange="rcSetDep(this.value)"></label>
                     <label>입금받은 금액 (수수료 차감 후)<input value="${rcDeposit ? W(rcDeposit) : ''}" oninput="formatCurrencyInput(this);rcSetDeposit(this.value)"></label>
                     <label>수수료 차감 전 정산금액 (알면 입력)<input value="${rcGross ? W(rcGross) : ''}" oninput="formatCurrencyInput(this);rcSetGross(this.value)"></label>
@@ -4253,7 +4629,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                     <button style="background:#000" onclick="stProcess()">체크한 매출 입금 처리</button>
                     <button class="btn-refresh" style="width:auto;white-space:nowrap" onclick="stSelectAll()">미정산 전체 선택/해제</button>
                 </div>
-                <div style="font-size:12px;color:#888;margin-top:6px">매출일을 고르면 그날의 계좌·카드 매출이 나옵니다. 바로결제·하이패스는 아래 '어플 입금 대조'에서 처리하세요. 입금된 건을 체크하고 입금일을 선택한 뒤 입금 처리하세요. 수수료는 월 설정의 예상 수수료율로 자동 계산되며(계좌는 0원), 실제 금액과 다르면 직접 고치세요. 입금 처리 후에도 수수료는 수정할 수 있습니다.</div>
+                <div style="font-size:12px;color:#888;margin-top:6px">매출일을 고르면 그날의 계좌·카드 매출이 나옵니다. ${SETTLE_M.filter(m => m !== '카드').join('·')}는 아래 '어플 입금 대조'에서 처리하세요. 입금된 건을 체크하고 입금일을 선택한 뒤 입금 처리하세요. 수수료는 월 설정의 예상 수수료율로 자동 계산되며(계좌는 0원), 실제 금액과 다르면 직접 고치세요. 입금 처리 후에도 수수료는 수정할 수 있습니다.</div>
             </div>
             ${rcBox()}
             <div class="dc-box" style="margin-top:12px"><h4>${ym} 입금된 정산 내역</h4><div class="table-responsive"><table class="lt" style="min-width:900px"><thead><tr><th>입금일</th><th>종류</th><th>매출 기간</th><th>정산 매출</th><th>입금액</th><th>수수료</th><th>수수료율</th><th>건수</th><th class="no-print">관리</th></tr></thead><tbody>${lrows}</tbody><tfoot><tr><td colspan="3">합계</td><td>${W(tg)}</td><td>${W(tg - tf)}</td><td>${W(tf)}</td><td>${tg > 0 ? (tf / tg * 100).toFixed(2) : '0.00'}%</td><td></td><td class="no-print"></td></tr></tfoot></table></div></div>`;
@@ -4275,12 +4651,13 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 thaiLine = (kor ? L('(한국 매출)', kor) : '') + L('태국 매출', total - kor, 'tot');
             }
             document.getElementById('dcSales').innerHTML = SALES_F.filter(f => f !== '기타' || a.기타).map(f => L(f, a[f])).join('') + L('합계', total, 'tot') + thaiLine;
-            document.getElementById('dcExpense').innerHTML = L('현금' + (a.알바 ? ' (알바비 ' + W(a.알바) + ' 포함)' : ''), a.현금지출) + L('계좌', a.계좌지출) + L('개인지출', a.개인지출) + (STORE.id === 'pp' ? L('한국인센', a.한국인센) + L('태국인센', a.태국인센) : L('인센', inc)) + L('합계', a.현금지출 + a.계좌지출 + a.개인지출 + inc, 'tot');
+            document.getElementById('dcExpense').innerHTML = L('현금' + (a.알바 ? ' (알바비 ' + W(a.알바) + ' 포함)' : ''), a.현금지출) + L('계좌', a.계좌지출) + L('개인지출', a.개인지출) + (STORE.id === 'pp' ? L('한국인센', a.한국인센) + L('태국인센', a.태국인센) : L('인센', inc)) + (a.봉투지출 ? L('봉투지출', a.봉투지출) : '') + L('합계', a.현금지출 + a.계좌지출 + a.개인지출 + a.봉투지출 + inc, 'tot');
             document.getElementById('dcCash').innerHTML = L('당일시재', a.시재) + L('현금매출', a.현금) + (a.봉투출금 ? L('봉투→시재', a.봉투출금) : '') + L('현금지출<span class="lp">(+인센' + (a.알바 ? '·알바' : '') + ')</span>', -(a.현금지출 + inc)) + L('시재→봉투', -a.봉투입금) + (a.지명비계좌 ? L('(참고) 지명비 계좌수령', a.지명비계좌) : '') + L('당일잔고', cashBalance(a), 'tot');
             document.getElementById('dcAcctBox').innerHTML = L('전일 계좌잔고', a.당일계좌) + L('계좌매출' + (a.지명비계좌 ? '<span class="lp">(지명비 포함)</span>' : ''), a.계좌 + a.지명비계좌) + ((a.카드입금 + a.어플입금) ? L('카드·어플 입금', a.카드입금 + a.어플입금) : '') + (a.계좌입금 ? L('계좌입금', a.계좌입금) : '') + (a.계좌수금 ? L('계좌수금<span class="lp">(출금)</span>', -a.계좌수금) : '') + L('계좌지출', -a.계좌지출) + L('당일 잔고', acctBalance(a), 'tot');
+            renderEnvBox(date);
             if (dcShownDate !== date) {
                 const set = (id, v) => document.getElementById(id).value = v ? v.toLocaleString() : '';
-                set('dcStartCash', a.시재); set('dcStartAcct', a.당일계좌); set('dcAcct', a.계좌수금); set('dcEnv', a.봉투입금); set('dcEnvOut', a.봉투출금);
+                set('dcStartCash', a.시재); set('dcStartAcct', a.당일계좌); set('dcAcct', a.계좌수금); set('dcEnv', a.봉투입금); set('dcEnvOut', a.봉투출금); set('dcEnvCol', a.봉투수금); { const dce = dailyClose.find(d => d.date === date) || {}; document.getElementById('dcStartEnv').value = (dce.startEnv !== undefined && dce.startEnv !== null) ? Number(dce.startEnv).toLocaleString() : ''; }
                 const dcr = dailyClose.find(d => d.date === date) || {};
                 document.getElementById('dcReason').value = dcr.diffReason || '';
                 dcShownDate = date;
@@ -4315,7 +4692,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 document.getElementById('dcReason').focus();
                 return;
             }
-            const rec = { date, startCash: act, startAcct: g('dcStartAcct'), accountCollect: g('dcAcct'), accountDeposit: old.accountDeposit || 0, envelopeDeposit: g('dcEnv'), envelopeToCash: g('dcEnvOut'), cardDeposit: old.cardDeposit || 0, appDeposit: old.appDeposit || 0, chk: 1, diffReason: diff !== 0 ? reason : '' };
+            const rec = { date, startCash: act, startAcct: g('dcStartAcct'), accountCollect: g('dcAcct'), accountDeposit: old.accountDeposit || 0, envelopeDeposit: g('dcEnv'), envelopeToCash: g('dcEnvOut'), envelopeCollect: g('dcEnvCol'), startEnv: document.getElementById('dcStartEnv').value.trim() === '' ? null : g('dcStartEnv'), cardDeposit: old.cardDeposit || 0, appDeposit: old.appDeposit || 0, chk: 1, diffReason: diff !== 0 ? reason : '' };
             if (old.ack) rec.ack = old.ack;
             const i = dailyClose.findIndex(d => d.date === date);
             if (i >= 0) dailyClose[i] = rec; else dailyClose.push(rec);
@@ -4328,6 +4705,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             document.getElementById('dcStartCash').value = exp && exp > 0 ? exp.toLocaleString() : '';
             const ds = [...new Set([...salesData.map(i => i.date), ...dailyClose.map(d => d.date)])].filter(d => d && d < date).sort();
             if (ds.length) { const ab = acctBalance(dayAgg(ds[ds.length - 1])); document.getElementById('dcStartAcct').value = ab ? ab.toLocaleString() : ''; }
+            { const x = new Date(date + 'T00:00:00'); x.setDate(x.getDate() - 1); const eb = envBalance(localYmd(x)); document.getElementById('dcStartEnv').value = eb.toLocaleString(); }
             updateDcDiff();
         };
         // 시재 과부족 목록 (v2 이후 저장된 마감 기록만 대상)
@@ -4382,12 +4760,10 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const st = getSt(ym);
             t.수입 = SALES_F.reduce((s, f) => s + t[f], 0);
             t.인센 = t.한국인센 + t.태국인센;
-            t.총지출 = t.현금지출 + t.계좌지출 + t.개인지출 + t.인센;
-            const fc = methodFee(ym, '카드', st.rCard), fb = methodFee(ym, '바로결제', st.rBaro), fh = methodFee(ym, '하이패스', st.rHigh);
-            t.feeCard = fc.conf + fc.est; t.feeCardConf = fc.conf; t.feeCardEst = fc.est;
-            t.feeBaro = fb.conf + fb.est; t.feeBaroConf = fb.conf; t.feeBaroEst = fb.est;
-            t.feeHigh = fh.conf + fh.est; t.feeHighConf = fh.conf; t.feeHighEst = fh.est;
-            t.수수료 = t.feeCard + t.feeBaro + t.feeHigh;
+            t.봉투지출 = 0; t.봉투수금 = 0; monthDates(ym).forEach(d => { const f = envFlow(d); t.봉투지출 += f.spend; t.봉투수금 += f.collect; });
+            t.총지출 = t.현금지출 + t.계좌지출 + t.개인지출 + t.인센 + t.봉투지출;
+            t.fees = SETTLE_M.map(m => { const f = methodFee(ym, m, st[RATE_K[m]]); return { m, conf: f.conf, est: f.est, sum: f.conf + f.est }; });
+            t.수수료 = t.fees.reduce((a, f) => a + f.sum, 0);
             t.순이익 = t.수입 - t.총지출 - t.수수료;
             t.cashBal = st.startCash + (t.봉투출금 || 0) + t.현금 - t.봉투입금 - t.인센 - t.현금지출;
             t.acctBal = st.startAcct + t.계좌 + t.카드입금 + t.어플입금 + t.지명비계좌 + (t.계좌입금 || 0) - t.계좌수금 - t.계좌지출;
@@ -4450,13 +4826,14 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             <div class="summary-item" style="background:#eafaf1;margin-bottom:12px"><h3>${ym} 순수익 (총매출 − 총지출 − 수수료)</h3><p>${W(t.순이익)} 원</p></div>
             <div class="dc-grid">
                 <div class="dc-box"><h4>매출</h4>${SALES_F.filter(f => f !== '기타' || t.기타).map(f => L(f, t[f])).join('')}${L('총 매출', t.수입, 'tot')}</div>
-                <div class="dc-box"><h4>현금 정산 내역</h4>${L('시작 금액', s.startCash)}${L('+ 현금 매출', t.현금)}${t.봉투출금 ? L('+ 봉투→시재', t.봉투출금) : ''}${L('− 시재→봉투', t.봉투입금)}${L('− 현금 인센', t.인센)}${L('− 현금 지출', t.현금지출)}${L('잔액', t.cashBal, 'tot')}${diff(s.realCash, t.cashBal)}</div>
+                <div class="dc-box"><h4>현금 정산 내역</h4>${L('시작 금액', s.startCash)}${L('+ 현금 매출', t.현금)}${L('+ 봉투→시재', t.봉투출금 || 0)}${L('− 시재→봉투', t.봉투입금)}${L('− 현금 인센', t.인센)}${L('− 현금 지출', t.현금지출)}${L('잔액', t.cashBal, 'tot')}${diff(s.realCash, t.cashBal)}${(() => { const end = (() => { const last = monthDates(ym).slice(-1)[0] || ym + '-01', td = counterDate(); return last > td && ym === td.slice(0, 7) ? td : last; })(); return `<div class="lr" style="margin-top:6px;border-top:1px dashed #aab;padding-top:6px"><span>봉투 금액 <small style="color:#888">(${+end.slice(5, 7)}월 ${+end.slice(8)}일 기준)</small></span><b>${W(envBalance(end))}원</b></div>`; })()}</div>
                 <div class="dc-box"><h4>계좌 정산 내역</h4>${L('시작 금액', s.startAcct)}${L('+ 계좌 매출', t.계좌)}${L('+ 카드 입금', t.카드입금)}${L('+ 어플 입금', t.어플입금)}${t.지명비계좌 ? L('+ 지명비 계좌수령', t.지명비계좌) : ''}${t.계좌입금 ? L('+ 계좌 입금', t.계좌입금) : ''}${L('− 계좌 수금', t.계좌수금)}${L('− 계좌 지출', t.계좌지출)}${L('잔액', t.acctBal, 'tot')}${diff(s.realAcct, t.acctBal)}</div>
             </div>
             <div class="dc-grid" style="margin-top:12px">
-                <div class="dc-box"><h4>지출 정산 내역</h4>${L('현금 지출', t.현금지출)}${L('계좌 지출', t.계좌지출)}${L('개인 지출', t.개인지출)}${L('인센 지출', t.인센)}${L(`카드 수수료 (확정 ${W(t.feeCardConf)} + 추정 ${W(t.feeCardEst)})`, t.feeCard)}${L(`바로결제 수수료 (확정 ${W(t.feeBaroConf)} + 추정 ${W(t.feeBaroEst)})`, t.feeBaro)}${L(`하이패스 수수료 (확정 ${W(t.feeHighConf)} + 추정 ${W(t.feeHighEst)})`, t.feeHigh)}${L('총 지출', t.총지출 + t.수수료, 'tot')}</div>
+                <div class="dc-box"><h4>지출 정산 내역</h4>${L('현금 지출', t.현금지출)}${L('계좌 지출', t.계좌지출)}${L('개인 지출', t.개인지출)}${L('인센 지출', t.인센)}${t.봉투지출 ? L('봉투 지출', t.봉투지출) : ''}${t.fees.map(f => L(`${f.m} 수수료 (확정 ${W(f.conf)} + 추정 ${W(f.est)})`, f.sum)).join('')}${L('총 지출', t.총지출 + t.수수료, 'tot')}</div>
                 <div class="dc-box" style="grid-column:span 2"><h4>월 설정 <button style="width:auto;padding:4px 10px;font-size:12px;margin-left:8px" onclick="carryPrev()">전월 잔액 가져오기</button></h4>
-                    <div class="dc-inputs" style="margin-top:0">${inp('시작 현금 시재', 'startCash', s.startCash)}${inp('시작 계좌 잔액', 'startAcct', s.startAcct)}${inp('카드 예상 수수료율(%)', 'rCard', s.rCard, 1)}${inp('바로결제 예상 수수료율(%)', 'rBaro', s.rBaro, 1)}${inp('하이패스 예상 수수료율(%)', 'rHigh', s.rHigh, 1)}${inp('실제 금고잔액', 'realCash', s.realCash)}${inp('실제 계좌잔액', 'realAcct', s.realAcct)}</div>
+                    <div class="dc-inputs" style="margin-top:0">${inp('시작 현금 시재', 'startCash', s.startCash)}${inp('시작 계좌 잔액', 'startAcct', s.startAcct)}${SETTLE_M.map(m => inp(`${m} 예상 수수료율(%)`, RATE_K[m], s[RATE_K[m]], 1)).join('')}${inp('실제 금고잔액', 'realCash', s.realCash)}${inp('실제 계좌잔액', 'realAcct', s.realAcct)}<label title="모든 달 공통">봉투 시작일<input type="date" value="${envStartDate}" onchange="setEnvStart('date',this.value)"></label><label title="모든 달 공통">봉투 시작 금액<input value="${envStartAmt ? W(envStartAmt) : ''}" placeholder="0" onchange="setEnvStart('amt',this.value)"></label></div>
+                    <div style="font-size:12px;color:#888;margin-top:6px">봉투 시작일·시작 금액은 모든 달 공통입니다. 시작일부터 매일의 시재→봉투(+), 봉투→시재·봉투수금·봉투지출(−)로 봉투 금액을 계산합니다.</div>
                 </div>
             </div>
             ${cashDiffBox(ym)}
