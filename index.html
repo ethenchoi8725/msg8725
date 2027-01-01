@@ -887,7 +887,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 <body>
     <div class="container">
         <div class="header">
-            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.70</small></h1>
+            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.71</small></h1>
             <script>document.getElementById('storeName').textContent = STORE.name; if (STORE.id === 'pp') document.getElementById('storeEmoji').textContent = '💆‍♂️';</script>
             <div class="header-btns">
                 <button class="pc-only" onclick="openEditMode()" style="width: auto; background:#7f8c8d;"><span class="hb-ic">✏️ </span>편집모드</button>
@@ -4222,6 +4222,8 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
         }
         window.addEventListener('resize', () => { try { fitEnv(); } catch (e) {} });
         // ================= ver.64 인센 정산 · 지급 대기 =================
+        // ver.71 인센 정산 방식 시작일(incenSettleFrom) 이전 날짜는 표의 버튼이 정산 버튼이라, 정산 완료면 지급 끝으로 봄
+        function incenDone(date, r) { return !!r.paid || (date < (incenSettleFrom || getBusinessDate()) && isSettled(r)); }
         function isSettled(r) { return r.settled !== undefined && r.settled !== null && Number(r.settled) === Number(r.total) && r.total > 0; }
         window.setIcPaid = function(date, key, val) {
             const k = icKey(date, key, 'row'), o = Object.assign({}, incenOv[k] || {});
@@ -4233,11 +4235,12 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const today = counterDate();
             if (!incenSettleFrom) { incenSettleFrom = today; syncToFirebase(); }
             if (viewDate !== today) { card.style.display = 'none'; return; }
-            const dates = [...new Set(salesData.filter(i => i.date && i.date >= incenSettleFrom && i.date < today).map(i => i.date))].sort().reverse();
+            const legacyFrom = addDays(today, -60);   // ver.71 정산 방식 시작일 이전 날짜도 60일 안에서 지급 안 된 것은 계속 넘어옴
+            const dates = [...new Set(salesData.filter(i => i.date && i.date < today && (i.date >= incenSettleFrom || i.date >= legacyFrom)).map(i => i.date))].sort().reverse();
             const items = [];
             dates.forEach(d => incenRows(d).rows.forEach(r => {
                 if (r.alba || r.total <= 0) return;
-                if (r.paid && r.paidOn !== today) return;   // 지급 끝 (오늘 지급한 것은 되돌릴 수 있게 보여 줌)
+                if (incenDone(d, r) && !(r.paid && r.paidOn === today)) return;   // 지급 끝 (오늘 지급한 것은 되돌릴 수 있게 보여 줌)
                 items.push({ d, key: r.key, name: r.name, amt: isSettled(r) ? Number(r.settled) : r.total, settled: isSettled(r), paid: r.paid });
             }));
             if (!items.length) { card.style.display = 'none'; return; }
@@ -4423,7 +4426,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const today = getBusinessDate(), from = addDays(today, -60), byName = {}, legacyTo = incenSettleFrom || today;
             [...new Set(salesData.filter(i => i.date && i.date < today && i.date < legacyTo && i.date >= from).map(i => i.date))].sort().forEach(date => {
                 incenRows(date).rows.forEach(r => {
-                    if (r.paid || r.total <= 0) return;
+                    if (r.alba || incenDone(date, r) || r.total <= 0) return;   // ver.71 알바(현금지출 처리)·정산 끝난 날은 제외
                     const m = byName[r.name] || (byName[r.name] = { name: r.name, days: 0, total: 0, oldest: date });
                     m.days++; m.total += r.total;
                 });
@@ -4870,7 +4873,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                     const m = map[r.key] || (map[r.key] = { name: r.name, days: 0, count: 0, nom: 0, nomAcct: 0, sum: 0, base: 0, total: 0, paid: 0, unpaidDays: 0, nation: '태국' });
                     m.days++; m.count += r.count; m.sum += r.sum; m.base += r.base; m.total += r.total; m.nation = r.nation;
                     r.cells.forEach(c => { if (c && c.nominated) { m.nom++; if (c.nomPay === '계좌' || c.nomPay === '혼합') m.nomAcct++; } });
-                    if (r.paid) m.paid += r.total; else m.unpaidDays++;
+                    if (incenDone(date, r)) m.paid += r.total; else m.unpaidDays++;
                 });
             });
             return Object.values(map).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
