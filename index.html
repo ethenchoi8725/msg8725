@@ -264,6 +264,9 @@
         .care{display:inline-block;padding:3px 8px;border-radius:12px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
         .care-doing{background:#27ae60}
         .care-done{background:#e74c3c}
+        .rm{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;font-weight:bold;box-sizing:border-box;padding:0 5px;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        .rm-dirty{border:3px solid #e74c3c;color:#e74c3c}.rm-clean{border:3px solid #27ae60;color:#27ae60}
+        .ml-row .rm{min-width:22px;height:22px;border-width:2px;padding:0 4px;font-size:12px}
                 .tip-tag{display:inline-block;margin-top:3px;padding:1px 5px;border-radius:10px;background:#2471a3;color:#fff;font-size:10.5px;font-weight:bold;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
         .btn-tip{background:#2471a3 !important;color:#fff !important}
         .sleep-tag{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:12px;background:#e74c3c;color:#fff;font-size:11px;font-weight:bold;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -884,7 +887,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
 <body>
     <div class="container">
         <div class="header">
-            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.69</small></h1>
+            <h1><span id="storeEmoji">💆‍♀</span> <span id="storeName">도담</span> 매출장부 <small class="ver-tag">ver.70</small></h1>
             <script>document.getElementById('storeName').textContent = STORE.name; if (STORE.id === 'pp') document.getElementById('storeEmoji').textContent = '💆‍♂️';</script>
             <div class="header-btns">
                 <button class="pc-only" onclick="openEditMode()" style="width: auto; background:#7f8c8d;"><span class="hb-ic">✏️ </span>편집모드</button>
@@ -2959,6 +2962,9 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             if (!editId) { if (activeRes) itemData.resId = activeRes; else itemData.walkin = true; }
             else { if (prev && prev.resId) itemData.resId = prev.resId; if (prev && prev.walkin) itemData.walkin = true; }
             if (document.getElementById('isPayer').checked) itemData.payer = true;
+            { // ver.70 방번호 필수
+              const noRoom = parts ? parts.some(p => !p.room) : !itemData.roomNo;
+              if (noRoom && rooms.length) { showNotice('방번호를 선택해 주세요', '🚪 <b>방번호</b>가 선택되지 않았습니다. 방번호를 선택한 뒤 등록해 주세요.', () => { const j = parts ? parts.findIndex(p => !p.room) : -1, r = document.getElementById(parts ? 'pR' + j : 'roomNo'); if (r) r.focus(); }); return; } }
             if (!parts) { const pi = priceInfo(itemData.course, itemData.bookingMethod, itemData.payMethod, formDayMin()); if (pi.disc && itemData.price === pi.v) itemData.dayDisc = true; }
             { // ver.67 계좌 입금·어플 선결제(지명비 계좌 포함)는 비고에 입금자명/어플 닉네임 필수
               const ty = m => m ? payTypeOf(m) : '', nomAcct = itemData.nominated && (itemData.nomPay === '계좌' || (itemData.nomMix || []).some(x => payCat(x.m) === '계좌'));
@@ -3461,7 +3467,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                 const tags = [i.group ? '👥일행' + (gl[i.group] || '') : '', i.resId ? '예약#' + (rno[i.resId] || '') : '', i.nominated ? '✓지명' : ''].filter(Boolean).join(' ');
                 return `<div class="ml-row${fin ? ' ml-fin' : ''}"><div class="ml-main">
                     <div class="ml-l1"><span class="ml-no">${seq[i.id] || ''}</span><b>${esc(i.therapist || '')}</b><span>${esc(i.course || '')}</span>${payMark(i.payMethod)}${p2 ? '+' + payMark(p2.method) : ''}${sleepTag(i)}${tipTag(i)}<span class="ml-amt">${W(saleTotal(i))}원</span></div>
-                    <div class="ml-l2">${i.roomNo ? `<b>${esc(/^\d+$/.test(String(i.roomNo).trim()) ? String(i.roomNo).trim() + '번방' : i.roomNo)}</b> · ` : ''}${fmtT(i.startTime) || '-'}~${fmtT(i.endTime) || '-'} · ${esc([i.bookingMethod, i.customerType].filter(Boolean).join(' '))}${i.incen ? ' · 인센 ' + W(i.incen) : ''}${tags ? ' · ' + tags : ''} ${careBadge(i)}${i.note ? '<br>📝 ' + esc(i.note) : ''}</div>
+                    <div class="ml-l2">${i.roomNo ? `<b>${roomBadge(i, /^\d+$/.test(String(i.roomNo).trim()) ? String(i.roomNo).trim() + '번방' : i.roomNo, true)}</b> · ` : ''}${fmtT(i.startTime) || '-'}~${fmtT(i.endTime) || '-'} · ${esc([i.bookingMethod, i.customerType].filter(Boolean).join(' '))}${i.incen ? ' · 인센 ' + W(i.incen) : ''}${tags ? ' · ' + tags : ''} ${careBadge(i)}${i.note ? '<br>📝 ' + esc(i.note) : ''}</div>
                 </div><div class="ml-btns">${kakaoBtn(i)}<button class="btn-danger" onclick="deleteItem(${i.id})">삭제</button></div></div>`; };
             const ord = [...sales].sort((a, b) => b.id - a.id), act = ord.filter(i => careState(i) !== 'done'), fin = ord.filter(i => careState(i) === 'done');
             box('salesMob').innerHTML = !sales.length ? '<div class="ml-empty">등록된 매출이 없습니다.</div>'
@@ -3531,7 +3537,7 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
                         <td><b>${seqOf[item.id] || ''}</b>${item.group ? `<br><small style="color:#8e44ad;white-space:nowrap">👥일행${gmap[item.group] || ''}</small>${item.payer ? '<br><small style="color:#2980b9;white-space:nowrap">💳결제</small>' : ''}` : ''}${item.resId ? `<br><small style="color:#27ae60;white-space:nowrap">예약#${resNo[item.resId] || ''}</small>` : item.walkin ? '<br><small style="color:#95a5a6;white-space:nowrap">워크인</small>' : ''}</td><td>${String(item.date).slice(5).replace('-', '.')}</td>${shiftTd}<td>${item.counterStaff}</td>
                         <td>${item.customerType || '-'}</td><td>${br2(item.bookingMethod) || '-'}</td>
                         <td>${item.therapist}${tipTag(item) ? '<br>' + tipTag(item) : ''}</td><td>${item.course}</td>
-                        <td>${(p2 || sleepOf(item) || tipSum(item)) ? `<b>${saleTotal(item).toLocaleString()} 원</b><br><small style="white-space:nowrap">${[item.price, p2 ? p2.amount : 0, sleepOf(item) ? item.sleep.amount : 0, tipSum(item)].filter(Boolean).map(n => Number(n).toLocaleString()).join(' + ')}</small>` : item.price.toLocaleString() + ' 원'}</td><td>${payMark(item.payMethod, true)}${settleBadge(item)}${p2 ? '<span style="white-space:nowrap"> +' + payMark(p2.method, true) + '</span>' + settleBadge2(item) : ''}</td><td>${item.roomNo || '-'}${sleepTag(item) ? '<br>' + sleepTag(item) : ''}</td>
+                        <td>${(p2 || sleepOf(item) || tipSum(item)) ? `<b>${saleTotal(item).toLocaleString()} 원</b><br><small style="white-space:nowrap">${[item.price, p2 ? p2.amount : 0, sleepOf(item) ? item.sleep.amount : 0, tipSum(item)].filter(Boolean).map(n => Number(n).toLocaleString()).join(' + ')}</small>` : item.price.toLocaleString() + ' 원'}</td><td>${payMark(item.payMethod, true)}${settleBadge(item)}${p2 ? '<span style="white-space:nowrap"> +' + payMark(p2.method, true) + '</span>' + settleBadge2(item) : ''}</td><td>${roomBadge(item)}${sleepTag(item) ? '<br>' + sleepTag(item) : ''}</td>
                         <td>${fmtT2(item.startTime) || '-'}</td><td>${fmtT2(item.endTime) || '-'}</td><td>${careBadge(item)}</td><td>${item.incen ? Number(item.incen).toLocaleString() : '-'}${item.nominated ? '<br><b style="color:#e74c3c">✓지명</b>' + (item.nomPay === '계좌' ? nomAcctMark() : item.nomPay === '카드' ? '<br><small style="color:#2980b9;font-weight:bold">(카드)</small>' : (item.nomPay === '혼합' || item.nomPay === '복합') ? '<br><small style="white-space:nowrap">' + esc(nomMixText(item)) + '</small>' : '') : ''}</td><td>${item.note || '-'}</td>
                         <td class="no-print">
                             <div class="action-btns-group act3">
@@ -3862,15 +3868,30 @@ html[data-theme="dark"] [style*="#f0c36d"]{border-color:#7a4a45!important}
             const done = careState(i) === 'done';
             return `<span class="care ${done ? 'care-done' : 'care-doing'}" data-care="${i.id}" onclick="toggleCare(${i.id})" title="누르면 ${done ? '관리중' : '완료'}으로 바뀝니다">${done ? '완료' : '관리중'}</span>`;
         }
+        // ver.70 방청소: 완료되면 방번호가 빨간 테두리(청소 전) → 눌러서 녹색 테두리(청소 완료). 지난 영업일 매출은 청소 완료로 봄
+        function isCleaned(i) { return i.cleaned !== undefined ? !!i.cleaned : i.date < getBusinessDate(); }
+        function roomBadge(i, label, mob) {
+            const v = label !== undefined ? label : (i.roomNo || '');
+            if (!v) return '-';
+            if (careState(i) !== 'done') return `<span data-room="${i.id}">${esc(v)}</span>`;
+            const c = isCleaned(i);
+            return `<span class="rm ${c ? 'rm-clean' : 'rm-dirty'}" data-room="${i.id}"${mob ? '' : ` onclick="toggleClean(${i.id})" style="cursor:pointer" title="${c ? '청소 완료 · 누르면 청소 전' : '청소 전 · 방청소 후 누르세요'}"`}>${esc(v)}</span>`;
+        }
+        function refreshRoom(it) { document.querySelectorAll(`[data-room="${it.id}"]`).forEach(el => { const mob = !!el.closest('.ml-row'); el.outerHTML = roomBadge(it, el.textContent, mob); }); }
+        window.toggleClean = function(id) {
+            const it = salesData.find(x => x.id === id); if (!it) return;
+            it.cleaned = !isCleaned(it); syncToFirebase(); refreshRoom(it);
+        };
         window.toggleCare = function(id) {
             const it = salesData.find(x => x.id === id); if (!it) return;
             it.status = careState(it) === 'done' ? 'doing' : 'done';
-            syncToFirebase(); document.querySelectorAll(`[data-care="${id}"]`).forEach(el => el.outerHTML = careBadge(it));
+            if (it.status === 'done') it.cleaned = false;   // ver.70 완료되면 청소 전(빨강)
+            syncToFirebase(); document.querySelectorAll(`[data-care="${id}"]`).forEach(el => el.outerHTML = careBadge(it)); refreshRoom(it);
             renderReservations();   // ver.54 완료/관리중 바꾸면 예약장부 관리사 현황·배정 바로 반영
         };
         setInterval(() => document.querySelectorAll('[data-care]').forEach(el => {
             const it = salesData.find(x => x.id === Number(el.dataset.care)); if (!it) return;
-            const done = careState(it) === 'done'; if (el.classList.contains('care-done') !== done) el.outerHTML = careBadge(it);
+            const done = careState(it) === 'done'; if (el.classList.contains('care-done') !== done) { el.outerHTML = careBadge(it); refreshRoom(it); }
         }), 30000);
         const ymd2 = d => String(d || '').slice(2);   // 2026-10-11 → 26-10-11
         const fmtT2 = t => fmtT(t).replace(/^(오전|오후) /, '$1<br class="b2br"> ');
